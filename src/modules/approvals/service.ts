@@ -803,6 +803,23 @@ export class DefaultApprovalsService implements ApprovalsService {
         .set({ status: "cancelled" })
         .where(eq(approvalRequests.id, req.id));
 
+      // Cancel undoes the request like a reject does (publish -> back to draft). Without this the
+      // product stays 'pending_approval' with no request: it cannot be approved or resubmitted.
+      const rejectHandler = this.getRejectHandler(req.type);
+      if (rejectHandler) {
+        await rejectHandler(
+          {
+            requestId: req.id,
+            type: req.type,
+            subject: { type: req.subjectType, id: req.subjectId },
+            requestedBy: req.requestedBy,
+            decidedBy: ctx.userId,
+          },
+          req.payload as ApprovalPayload,
+          actionTx,
+        );
+      }
+
       await auditService.log(
         ctx,
         "API-ADM-04 approval.cancel",

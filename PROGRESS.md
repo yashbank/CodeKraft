@@ -40,3 +40,5 @@ BUG-043 (admin product editor Versions tab, "Add version" disabled, no changelog
 BUG-039 (admin Content > Services, new/unpublished rows not visible on public /services) - verified via Playwright + curl: a Published switch exists in ServicesEditor.tsx (default off for new rows) and listServices (src/modules/content/service.ts) correctly filters `where published = true`. Toggled an existing unpublished seed row on, confirmed it appeared on /services via curl, toggled back off, confirmed it disappeared. Working as designed - no code change made.
 
 - media fix: gallery shows images/video/PDF card only; /api/files/product-media/[mediaId] public PDF route; "No image yet" fallbacks; admin list thumbs + editor previews.
+
+- fix(approvals): cancelling a request now runs the reject handler. A cancelled product.publish left the product in `pending_approval` with no request (stuck, unsubmittable). fitdesk-pro in prod is in this state; needs one-row reset to draft. Migration 0011_display_currency_nullable pending in prod.
