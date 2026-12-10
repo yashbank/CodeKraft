@@ -237,7 +237,7 @@ export function ExpensesScreen({
           </>
         }
       />
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <StatTile label="Total (range)" value={inr(total)} />
         <StatTile
           label="By product · top 3"
@@ -374,7 +374,7 @@ export function ExpensesScreen({
             <Field id="ex-desc" label="Description" required>
               <Input id="ex-desc" name="description" required aria-required />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field id="ex-cat" label="Category" required>
                 <Select value={category} onValueChange={setCategory}>
                   <SelectTrigger id="ex-cat">

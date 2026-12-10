@@ -42,3 +42,7 @@ BUG-039 (admin Content > Services, new/unpublished rows not visible on public /s
 - media fix: gallery shows images/video/PDF card only; /api/files/product-media/[mediaId] public PDF route; "No image yet" fallbacks; admin list thumbs + editor previews.
 
 - fix(approvals): cancelling a request now runs the reject handler. A cancelled product.publish left the product in `pending_approval` with no request (stuck, unsubmittable). fitdesk-pro in prod is in this state; needs one-row reset to draft. Migration 0011_display_currency_nullable pending in prod.
+
+## Responsive pass (branch fix/responsive)
+- Fixed mobile product page overflow (thumbnail row widening implicit grid column), drawer logo stretch, video thumbnail crop, admin assignee label clip; added grid-cols-1 to responsive grids.
+- p22 responsive audit 74/74 (320-1920px), unit 2231, tsc/lint clean. Integration and other e2e not run. Not deployed.

@@ -254,7 +254,7 @@ export function BlogEditor({ posts: initial, productsWithoutBlog }: AdminBlogLis
                 </Select>
               )}
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field id="blog-title" label="Title" required>
                 <Input id="blog-title" name="title" maxLength={160} defaultValue={post?.title} />
               </Field>
@@ -313,7 +313,7 @@ export function BlogEditor({ posts: initial, productsWithoutBlog }: AdminBlogLis
                 </Button>
               </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <SeoLimitField
                 id="blog-seo-title"
                 name="seoTitle"

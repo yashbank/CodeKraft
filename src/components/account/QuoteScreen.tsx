@@ -230,7 +230,7 @@ export function QuoteScreen({
           </div>
         ) : null}
 
-        <div className="grid gap-4 rounded-lg border border-border p-4 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div className="grid grid-cols-1 gap-4 rounded-lg border border-border p-4 sm:grid-cols-[1fr_auto] sm:items-end">
           <div>
             <p className="text-caption text-fg-muted">Amount</p>
             <p className="font-mono text-price text-fg">{format(total)}</p>

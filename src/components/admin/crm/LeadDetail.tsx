@@ -255,7 +255,7 @@ export function LeadDetail({
                 onValueChange={(v) => void changeAssignee(v)}
                 disabled={saving}
               >
-                <SelectTrigger id="lead-assignee" size="sm" className="w-40">
+                <SelectTrigger id="lead-assignee" size="sm" className="w-48">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -352,7 +352,7 @@ export function LeadDetail({
         })}
       </ol>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <section
             aria-label="Original message"

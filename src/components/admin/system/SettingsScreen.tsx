@@ -227,7 +227,7 @@ function RazorpaySection({
           {enabled ? "Enabled" : "Disabled"}
         </Badge>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id="rzp-key-id" label="Key ID">
           <Input
             id="rzp-key-id"
@@ -766,7 +766,7 @@ export function SettingsScreen({
           Read-only — settings.write is limited to Super Admins.
         </Banner>
       ) : null}
-      <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_minmax(0,1fr)]">
         <nav
           aria-label="Settings sections"
           className="rounded-lg border border-border bg-surface p-2"
@@ -814,7 +814,7 @@ export function SettingsScreen({
                 subjects.
               </p>
               <SiteLogoField logo={s.general.siteLogo} ro={ro} />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   id="st-site"
                   label="Site name"
@@ -923,7 +923,7 @@ export function SettingsScreen({
                   value={phase}
                   onValueChange={(v) => setPhase(v as SitePhase)}
                   aria-labelledby="st-phase-label"
-                  className="grid gap-3 sm:grid-cols-3"
+                  className="grid grid-cols-1 gap-3 sm:grid-cols-3"
                   disabled={ro}
                 >
                   {SITE_PHASE_OPTIONS.map((o) => (
@@ -1015,7 +1015,7 @@ export function SettingsScreen({
                 Why this matters: tax applies only to tax-enabled products and only once a GSTIN is
                 set.
               </p>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="st-gstin" label="GSTIN" hint="15 characters.">
                   <Input
                     id="st-gstin"
@@ -1078,7 +1078,7 @@ export function SettingsScreen({
               <RadioGroup
                 value={theme}
                 onValueChange={setTheme}
-                className="grid gap-3 sm:grid-cols-2"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2"
                 disabled={ro}
               >
                 <RadioGroupCard value="dark-cinematic">
@@ -1132,7 +1132,7 @@ export function SettingsScreen({
               <p className="text-body-sm text-fg-muted">
                 Why this matters: daily caps protect cost; a cap of 0 turns AI answers off.
               </p>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   id="st-model"
                   label="Default model"
@@ -1257,7 +1257,7 @@ export function SettingsScreen({
                 only. WhatsApp is controlled by the &ldquo;whatsapp_channel&rdquo; feature flag
                 (currently {s.notifications.whatsapp ? "on" : "off"}).
               </p>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   id="em-from-name"
                   label="From name"
@@ -1374,7 +1374,7 @@ export function SettingsScreen({
                 Why this matters: chat transcripts are purged after the retention window; records
                 are kept for statutory periods.
               </p>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   id="rt-chat"
                   label="Chat transcripts (months)"
@@ -1410,7 +1410,10 @@ export function SettingsScreen({
           ) : null}
 
           {saveable ? (
-            <div data-sticky-savebar className="sticky bottom-0 -mx-4 flex items-center gap-2 border-t border-border bg-canvas px-4 py-3 lg:-mx-6 lg:px-6">
+            <div
+              data-sticky-savebar
+              className="sticky bottom-0 -mx-4 flex items-center gap-2 border-t border-border bg-canvas px-4 py-3 lg:-mx-6 lg:px-6"
+            >
               <span className="text-caption text-fg-muted">
                 Changes are audited with before/after.
               </span>

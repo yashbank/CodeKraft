@@ -60,7 +60,7 @@ export function PasswordRules({ value, id }: { value: string; id?: string }) {
           {value ? strength.label : ""}
         </span>
       </div>
-      <ul className="grid gap-1 text-caption sm:grid-cols-2" aria-live="polite">
+      <ul className="grid grid-cols-1 gap-1 text-caption sm:grid-cols-2" aria-live="polite">
         {checks.map((c) => (
           <li
             key={c.id}

@@ -252,7 +252,7 @@ export function OrderStatusScreen({
       <div className="space-y-6" aria-busy="true">
         <Skeleton className="h-5 w-56" />
         <Skeleton className="h-24" />
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Skeleton className="h-80 lg:col-span-7" />
           <Skeleton className="h-80 lg:col-span-5" />
         </div>
@@ -287,7 +287,7 @@ export function OrderStatusScreen({
       <h3 className="text-body font-semibold text-fg">
         After paying, enter the UTR / transaction reference
       </h3>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="utr" required>
             Transaction reference / UTR
@@ -618,7 +618,7 @@ export function OrderStatusScreen({
         />
       </button>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
           {panel}
           <div className="flex flex-wrap items-center gap-2 text-body-sm text-fg-muted">

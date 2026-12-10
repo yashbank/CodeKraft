@@ -217,7 +217,7 @@ export function LandingEditor({
           </Field>
         ) : null}
         {chapter.key === "who" ? (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field
               id="ch-node-label"
               label="Image label"
@@ -281,7 +281,7 @@ export function LandingEditor({
           defaultValue={chapter.body}
           rows={4}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field id="ch-cta1" label="Primary CTA label" hint={help(chapter.key, "cta1")}>
             <Input
               id="ch-cta1"
@@ -325,7 +325,7 @@ export function LandingEditor({
               Every published service appears automatically. Manage publish state from the Services
               editor.
             </p>
-            <ul className="grid gap-2 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {services.map((s) => (
                 <li key={s.id} className="flex items-center gap-2">
                   <Switch

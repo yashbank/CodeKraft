@@ -196,7 +196,7 @@ export function ApprovalsInbox({ approvals, currentUser, now, initialId }: Appro
         />
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_3fr] xl:grid-cols-[2fr_3fr]">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[2fr_3fr] xl:grid-cols-[2fr_3fr]">
         <div className={cn("min-w-0", mobileDetail && "hidden lg:block")}>
           {list.length === 0 ? (
             <EmptyState

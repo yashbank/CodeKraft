@@ -279,14 +279,14 @@ export function ManualOrderForm({
         title="New manual order"
         description="Same numbering and ledger as online orders. Project revenue posts using each line's approved split snapshot."
       />
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form className="space-y-8 lg:col-span-8" onSubmit={(e) => e.preventDefault()}>
           <fieldset className="space-y-3">
             <legend className="text-h4">1. Type</legend>
             <RadioGroup
               value={type}
               onValueChange={(v) => setType(v as "product" | "project")}
-              className="grid gap-3 sm:grid-cols-2"
+              className="grid grid-cols-1 gap-3 sm:grid-cols-2"
             >
               <RadioGroupCard value="product">
                 <span className="text-body font-semibold">Product order (offline sale)</span>
@@ -351,7 +351,7 @@ export function ManualOrderForm({
               />
             </Field>
             {type === "project" ? (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="mo-client" label="Client name" required>
                   <Input
                     id="mo-client"
@@ -406,7 +406,10 @@ export function ManualOrderForm({
             {type === "product" ? (
               <div className="space-y-2">
                 {productLines.map((l, i) => (
-                  <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_104px_40px] items-end gap-2">
+                  <div
+                    key={l.id}
+                    className="grid grid-cols-[minmax(0,1fr)_104px_40px] items-end gap-2"
+                  >
                     <Field id={`mo-off-${l.id}`} label={`Offering ${i + 1}`} required>
                       <Select
                         value={l.offeringId}
@@ -571,7 +574,7 @@ export function ManualOrderForm({
 
           <fieldset className="space-y-3">
             <legend className="text-h4">4. Pricing</legend>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <Field id="mo-currency" label="Currency">
                 <Input id="mo-currency" readOnly value="INR (base)" />
               </Field>
@@ -623,7 +626,7 @@ export function ManualOrderForm({
                   <Label htmlFor="mo-record">Record payment now</Label>
                 </div>
                 {recordPayment ? (
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Field id="mo-method" label="Method" required>
                       <Select
                         value={paymentMethod}

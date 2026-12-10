@@ -208,7 +208,7 @@ export function QueriesInbox({
         title="Queries"
         description="Customer and visitor support requests — reply, assign and resolve from one inbox."
       />
-      <div className="grid gap-4 lg:grid-cols-[320px_1fr] xl:grid-cols-[380px_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr] xl:grid-cols-[380px_1fr]">
         <section
           aria-label="Query list"
           className="flex min-h-0 flex-col rounded-lg border border-border bg-surface"
@@ -377,7 +377,7 @@ export function QueriesInbox({
                 onValueChange={(v) => void changeAssignee(v)}
                 disabled={submitting}
               >
-                <SelectTrigger id="thread-assignee" size="sm" className="w-40">
+                <SelectTrigger id="thread-assignee" size="sm" className="w-48">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

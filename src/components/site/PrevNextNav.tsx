@@ -22,7 +22,7 @@ export function PrevNextNav({
   className?: string;
 }) {
   return (
-    <nav aria-label={label} className={cn("grid gap-4 sm:grid-cols-2", className)}>
+    <nav aria-label={label} className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2", className)}>
       {prev ? (
         <Link
           href={prev.href}

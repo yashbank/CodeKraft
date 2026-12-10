@@ -96,7 +96,10 @@ export function ConfirmPaymentDialog({
             {blockedReason}
           </p>
         ) : null}
-        <form className="grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+        <form
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+          onSubmit={(e) => e.preventDefault()}
+        >
           <Field
             id="cp-received"
             label={`Amount received (${due.currency})`}

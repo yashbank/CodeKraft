@@ -382,7 +382,7 @@ export function CustomerDetail({
         ) : null}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <Tabs defaultValue="overview">
             <TabsList>
@@ -395,7 +395,7 @@ export function CustomerDetail({
               <TabsTrigger value="activity">Activity</TabsTrigger>
             </TabsList>
             <TabsContent value="overview" className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
                 <StatTile label="Lifetime spend" value={inr(data.stats.lifetimeSpendInr)} />
                 <StatTile label="Orders" value={data.stats.orders} />
                 <StatTile label="Active entitlements" value={data.stats.activeEntitlements} />
@@ -714,7 +714,7 @@ export function CustomerDetail({
               Grants access without an order. Logged to the audit log.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field id="grant-offering" label="Offering" required className="sm:col-span-2">
               <Select value={grantOffering} onValueChange={setGrantOffering}>
                 <SelectTrigger id="grant-offering">

@@ -287,7 +287,7 @@ export function TestimonialsLogos({
             </Banner>
           ) : null}
           <ul
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4"
             aria-label="Testimonials"
           >
             {items.map((item) => (
@@ -372,7 +372,7 @@ export function TestimonialsLogos({
             </Button>
           </div>
           <ul
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4"
             aria-label="Client logos"
           >
             {logos.map((logo) => (
@@ -451,7 +451,7 @@ export function TestimonialsLogos({
                 required
               />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field id="tm-author" label="Author name" required>
                 <Input id="tm-author" name="author" defaultValue={t?.author} required />
               </Field>

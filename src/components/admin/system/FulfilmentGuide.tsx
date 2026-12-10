@@ -71,7 +71,7 @@ export function FulfilmentGuide() {
                 ["Done when", g.done],
               ] as const
             ).map(([k, v]) => (
-              <div key={k} className="grid gap-1 sm:grid-cols-[110px_1fr]">
+              <div key={k} className="grid grid-cols-1 gap-1 sm:grid-cols-[110px_1fr]">
                 <dt className="font-medium">{k}</dt>
                 <dd className="text-fg-muted">{v}</dd>
               </div>

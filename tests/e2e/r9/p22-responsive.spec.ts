@@ -15,7 +15,7 @@ import { ADMIN, SITE, formLogin, loginAs, q, type Role } from "./helpers";
 
 test.setTimeout(600_000);
 
-const WIDTHS_ALL = [320, 375, 768, 1024, 1280, 1920] as const;
+const WIDTHS_ALL = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920] as const;
 type RoleKey = "anonymous" | "customer" | "partner" | "staff" | "admin" | "super_admin";
 const ROLES: RoleKey[] = ["anonymous", "customer", "partner", "staff", "admin", "super_admin"];
 const PARTNER_EMAIL = "partner@codekraft.test";

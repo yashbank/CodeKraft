@@ -150,7 +150,7 @@ export function ReportsScreen({
         </TabsList>
 
         <TabsContent value="reports">
-          <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_1fr]">
             <nav aria-label="Reports" className="rounded-lg border border-border bg-surface p-2">
               <ul className="space-y-0.5">
                 {reports.map((r) => (
@@ -305,7 +305,7 @@ export function ReportsScreen({
                   </Field>
                 ) : null}
               </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {report.tiles.map((t) => {
                   const plain =
                     t.isCount || t.label === "Products sold" || t.label === "Credit notes";
@@ -442,7 +442,7 @@ export function ReportsScreen({
         </TabsContent>
 
         <TabsContent value="statements">
-          <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_1fr]">
             <form
               className="space-y-4 rounded-lg border border-border bg-surface p-4"
               onSubmit={(e) => e.preventDefault()}

@@ -43,7 +43,7 @@ export function HostedPanel({
         <h2 className="text-h3 text-fg">Ready</h2>
         <StatusBadge kind="entitlements.provisioning_state" value="done" />
       </div>
-      <div className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div className="grid grid-cols-1 gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-[1fr_auto] sm:items-center">
         <dl className="grid gap-2 text-body-sm">
           {hosted.message ? <p className="whitespace-pre-line text-fg">{hosted.message}</p> : null}
           {hosted.username ? (

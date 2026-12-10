@@ -56,7 +56,7 @@ export function EntitlementDetailScreen({
       <div className="space-y-6" aria-busy="true">
         <Skeleton className="h-5 w-56" />
         <Skeleton className="h-32" />
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Skeleton className="h-72 lg:col-span-8" />
           <Skeleton className="h-72 lg:col-span-4" />
         </div>
@@ -228,7 +228,7 @@ export function EntitlementDetailScreen({
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">{panel}</div>
         <aside className="space-y-4 lg:col-span-4">
           <Card className="hidden gap-4 py-5 lg:flex">

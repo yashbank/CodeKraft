@@ -636,7 +636,7 @@ function ProductsListBody({
 function gridClass(view: "grid" | "list"): string {
   return view === "list"
     ? "flex flex-col gap-4"
-    : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 tv:gap-6";
+    : "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 tv:gap-6";
 }
 
 function ViewButton({

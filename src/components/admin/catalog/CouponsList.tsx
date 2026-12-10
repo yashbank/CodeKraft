@@ -378,7 +378,7 @@ export function CouponsList({
                 onChange={(e) => setValue(e.target.value)}
               />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field id="cp-starts" label="Starts at">
                 <Input
                   id="cp-starts"

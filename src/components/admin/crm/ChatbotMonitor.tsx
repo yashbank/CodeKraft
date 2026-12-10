@@ -242,7 +242,7 @@ export function ChatbotMonitor({
               <Input id="cv-search" type="search" className="h-8 max-w-xs" />
             </div>
           </div>
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="rounded-lg border border-border bg-surface">
               <Table>
                 <TableCaption className="sr-only">Conversations</TableCaption>
@@ -385,7 +385,7 @@ export function ChatbotMonitor({
               Anthropic API unreachable since {u.providerDownSince} — bot is in menu-only mode.
             </Banner>
           ) : null}
-          <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             <StatTile
               label="Today"
               value={`${plainNumber(u.today)} / ${plainNumber(u.cap)}`}
@@ -417,7 +417,7 @@ export function ChatbotMonitor({
             />
             <StatTile label="Escalation rate" value={`${Math.round(u.escalationRate * 100)} %`} />
           </div>
-          <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr]">
             <div className="rounded-lg border border-border bg-surface p-4">
               <h2 className="mb-2 text-h4">Daily messages (30 d) · cap {plainNumber(u.cap)}</h2>
               <BarChart
@@ -475,7 +475,7 @@ export function ChatbotMonitor({
         </TabsContent>
 
         <TabsContent value="prompts" className="space-y-4">
-          <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.4fr]">
             <div className="space-y-4">
               <div className="rounded-lg border border-border bg-surface">
                 <Table>
@@ -626,7 +626,7 @@ export function ChatbotMonitor({
                   <h3 className="mb-2 text-body-sm font-semibold">
                     Diff vs active ({activePrompt.version})
                   </h3>
-                  <div className="grid gap-2 sm:grid-cols-2 font-mono text-caption">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 font-mono text-caption">
                     <pre className="overflow-auto rounded-md bg-danger-soft p-2 whitespace-pre-wrap text-danger">
                       <span className="sr-only">Removed: </span>− {activePrompt.body}
                     </pre>

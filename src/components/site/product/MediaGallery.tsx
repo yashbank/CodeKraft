@@ -152,7 +152,7 @@ export function MediaGallery({
                     tone={i}
                     ratio="16/10"
                     label="Video"
-                    className="rounded-none border-0"
+                    className="rounded-none border-0 [&_div]:gap-0.5 [&_svg]:size-5"
                   />
                 ) : m.url ? (
                   <div className="relative" style={{ aspectRatio: "16/10" }}>

@@ -1239,7 +1239,7 @@ export function ProductEditor({
 
           <TabsContent value="basics" className="space-y-5">
             <form onSubmit={saveBasics} className="space-y-5">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="p-name" label="Name" required>
                   <Input
                     id="p-name"
@@ -1293,7 +1293,7 @@ export function ProductEditor({
                   rows={2}
                 />
               </Field>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="p-category" label="Category">
                   <Select name="categoryId" defaultValue={product.categoryId ?? "none"}>
                     <SelectTrigger id="p-category">
@@ -1341,7 +1341,7 @@ export function ProductEditor({
                 </Field>
               </div>
               {!isNew ? (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field id="p-status" label="Status">
                     <Input id="p-status" readOnly value={product.status} />
                   </Field>
@@ -1406,7 +1406,7 @@ export function ProductEditor({
                 defaultValue={product.description}
                 rows={6}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <ListEditor
                   id="p-list-Features"
                   label="Features"
@@ -1420,7 +1420,7 @@ export function ProductEditor({
                   onChange={setBenefits}
                 />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   id="p-industry"
                   label="Industry"
@@ -1747,7 +1747,7 @@ export function ProductEditor({
                         </Select>
                       </Field>
                     </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <Field id="off-model" label="Purchase model">
                         <Select
                           value={offeringPurchaseModel}
@@ -1938,7 +1938,7 @@ export function ProductEditor({
                       onOpenVersions={() => setTab("versions")}
                     />
                     <form className="space-y-4" onSubmit={(e) => void saveDeliveryConfig(o, e)}>
-                      <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <Field id={`dl-type-${o.id}`} label="Delivery type">
                           <Input
                             id={`dl-type-${o.id}`}
@@ -2093,7 +2093,7 @@ export function ProductEditor({
                     effective from {formatDate(active.effectiveFrom)}
                   </span>
                 </div>
-                <dl className="grid gap-3 sm:grid-cols-3">
+                <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
                     <dt className="text-caption text-fg-muted">Company cut</dt>
                     <dd className="font-mono text-body tnum">
@@ -2180,7 +2180,7 @@ export function ProductEditor({
                 max={SEO_DESCRIPTION_MAX}
                 multiline
               />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="seo-canonical" label="Canonical URL" optional>
                   <Input
                     id="seo-canonical"
@@ -2244,7 +2244,7 @@ export function ProductEditor({
                   {product.blog.status === "published" ? "Unpublish blog" : "Publish blog"}
                 </Button>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="blog-title" label="Title">
                   <Input id="blog-title" name="blogTitle" defaultValue={product.blog.title} />
                 </Field>
@@ -2301,7 +2301,7 @@ export function ProductEditor({
                   </Button>
                 </div>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <SeoLimitField
                   id="blog-seo-title"
                   name="blogSeoTitle"
@@ -2333,7 +2333,7 @@ export function ProductEditor({
               Adding a version sets `current_version` and notifies owners per update policy.
             </p>
             <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="ver-version" label="Version (semver)" required>
                   <Input
                     id="ver-version"
@@ -2353,7 +2353,7 @@ export function ProductEditor({
                   />
                 </Field>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="ver-added" label="Added (one per line)" optional>
                   <Textarea
                     id="ver-added"
@@ -2455,7 +2455,7 @@ export function ProductEditor({
             <ul className="space-y-3">
               {testimonials.map((t, i) => (
                 <li key={t.id} className="space-y-2 rounded-md border border-border bg-surface p-3">
-                  <div className="grid gap-2 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <Field id={`tm-author-${t.id}`} label="Author" required>
                       <Input
                         id={`tm-author-${t.id}`}

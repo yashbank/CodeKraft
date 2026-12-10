@@ -64,7 +64,7 @@ export function ProductDetailPage({ product, serviceOptions, ...panel }: Product
         </Breadcrumb>
       </Container>
 
-      <Container className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-12">
+      <Container className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-12">
         <div className="lg:col-span-3 2xl:max-w-[960px]">
           <MediaGallery media={p.media} />
         </div>

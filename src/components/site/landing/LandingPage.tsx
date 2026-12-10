@@ -81,7 +81,7 @@ export function LandingPage({
         style={content.build.style}
         layout="split"
       >
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {services.map((s, i) => (
             <Reveal as="li" key={s.slug} delay={i}>
               <ServiceCard service={s} className="h-full" />
@@ -147,7 +147,7 @@ export function LandingPage({
       >
         <div className="space-y-12">
           {content.proof.stats.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {content.proof.stats.map((s, i) => (
                 <Reveal key={s.label} delay={i}>
                   <StatTile label={s.label} value={s.value} />
@@ -170,7 +170,7 @@ export function LandingPage({
             </ul>
           ) : null}
           {testimonials.length > 0 ? (
-            <ul className="grid gap-4 md:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {testimonials.slice(0, 3).map((t, i) => (
                 <Reveal as="li" key={t.id} delay={i}>
                   <TestimonialCard testimonial={t} />
@@ -223,7 +223,7 @@ export function LandingPage({
                 </Button>
               }
             />
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
               {blogTeasers.slice(0, 3).map((b, i) => (
                 <Reveal as="li" key={b.slug} delay={i}>
                   <BlogTeaserCard post={b} className="h-full" />

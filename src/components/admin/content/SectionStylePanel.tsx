@@ -77,7 +77,7 @@ export function SectionStylePanel({
         <h3 className="text-h4">Section style</h3>
         <p className="text-caption text-fg-muted">{help}</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CONTROLS.map((c) => (
           <Field key={c.key} id={`style-${c.key}`} label={c.label}>
             <Select

@@ -93,7 +93,7 @@ export function CaseStudiesPage({
                 : `${String(shown.length)} ${shown.length === 1 ? "project" : "projects"} shown`}
             </p>
             {loading ? (
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+              <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <li key={i}>
                     <CaseStudyCardSkeleton />
@@ -119,7 +119,7 @@ export function CaseStudiesPage({
                 className="mt-6"
               />
             ) : (
-              <ul className="ck-crossfade mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+              <ul className="ck-crossfade mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {shown.map((s) => (
                   <li key={s.slug}>
                     <CaseStudyCard study={s} className="h-full" />

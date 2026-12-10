@@ -581,7 +581,7 @@ export function LeadsScreen({
           </div>
         )
       ) : (
-        <div className="grid gap-3 overflow-x-auto lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-3 overflow-x-auto lg:grid-cols-6">
           {STAGES.map((stage) => {
             const col = rows.filter((l) => l.status === stage);
             const collapsed = stage === "lost" && !showLost;

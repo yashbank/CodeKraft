@@ -304,7 +304,7 @@ export function OrderDetail({
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           {/* Payment */}
           <Card title="Payment">
@@ -712,7 +712,7 @@ export function OrderDetail({
               issued and entitlements are revoked if selected.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field id="rf-amount" label={`Amount (≤ ${money(order.total)})`} required>
               <Input
                 id="rf-amount"

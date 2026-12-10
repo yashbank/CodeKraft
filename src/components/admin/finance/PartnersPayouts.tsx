@@ -334,7 +334,7 @@ export function PartnersPayouts({
               </div>
             </section>
           ) : null}
-          <div className="grid gap-4 lg:grid-cols-3 tv:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 tv:grid-cols-4">
             {cards.map((p) => (
               <section
                 key={p.id}
@@ -719,7 +719,7 @@ export function PartnersPayouts({
           </DialogHeader>
           <form
             ref={formRef}
-            className="grid gap-4 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
             onSubmit={(e) => e.preventDefault()}
           >
             <Field id="po-partner" label="Partner" required>

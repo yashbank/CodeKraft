@@ -31,7 +31,7 @@ export function SiteFooter({
   return (
     <footer className="border-t border-border bg-surface print:hidden">
       <Container className="py-12 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-4 md:gap-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8">
           <div className="space-y-4">
             <Wordmark className="h-6 text-fg" />
             <p className="max-w-[28ch] text-body-sm text-fg-muted">

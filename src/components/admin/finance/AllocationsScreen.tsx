@@ -181,7 +181,7 @@ export function AllocationsScreen({
           </>
         }
       />
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <StatTile label="Gross" value={inr(sum((r) => r.gross.amountMinor))} />
         <StatTile
           label="Distributable"

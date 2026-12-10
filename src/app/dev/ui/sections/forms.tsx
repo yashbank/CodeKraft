@@ -30,7 +30,7 @@ export function FormsSection() {
       title="Inputs and forms"
       description="docs/08 §6.2 — 40px controls (44px on touch), surface fill, fg-subtle placeholder, danger error state with icon + aria-describedby."
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="f-default">Default</Label>
           <Input id="f-default" placeholder="Placeholder text" />

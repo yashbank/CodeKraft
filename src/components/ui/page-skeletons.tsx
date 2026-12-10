@@ -47,7 +47,7 @@ export function PageSkeleton({ kind, className }: { kind: SkeletonKind; classNam
       {kind === "detail" ? (
         <>
           <Title actions />
-          <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[2fr_1fr]">
             <div className="space-y-4">
               <Skeleton className="h-40 w-full" />
               <Skeleton className="h-64 w-full" />
@@ -62,7 +62,7 @@ export function PageSkeleton({ kind, className }: { kind: SkeletonKind; classNam
       {kind === "cards" ? (
         <>
           <Title />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rows(6).map((i) => (
               <div key={i} className="space-y-3">
                 <Skeleton className="aspect-[16/10] w-full" />
@@ -98,12 +98,12 @@ export function PageSkeleton({ kind, className }: { kind: SkeletonKind; classNam
       {kind === "dashboard" ? (
         <>
           <Title />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {rows(4).map((i) => (
               <Skeleton key={i} className="h-28 w-full" />
             ))}
           </div>
-          <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr]">
             <Skeleton className="h-72 w-full" />
             <Skeleton className="h-72 w-full" />
           </div>

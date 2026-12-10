@@ -97,7 +97,7 @@ export function BillingFields({
   const [addressOpen, setAddressOpen] = React.useState(!!value.line1);
   const set = (patch: Partial<BillingDetails>) => onChange({ ...value, ...patch });
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-name`} required>
           Full name
@@ -186,7 +186,7 @@ export function BillingFields({
             Add billing address (optional)
           </Button>
         ) : (
-          <fieldset className="grid gap-4 lg:grid-cols-2">
+          <fieldset className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <legend className="mb-2 text-body-sm font-semibold text-fg">
               Billing address (optional)
             </legend>
@@ -257,7 +257,7 @@ export function PaymentMethodChoice({
       value={value}
       onValueChange={(v) => onChange(v as PaymentProvider)}
       aria-label="Payment method"
-      className="grid gap-3 sm:grid-cols-2"
+      className="grid grid-cols-1 gap-3 sm:grid-cols-2"
     >
       {methods.map((m) => {
         const meta = METHODS[m];
@@ -492,7 +492,7 @@ export function CheckoutScreen({
         />
       </button>
 
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <form
           className="min-w-0 space-y-6 lg:col-span-7"
           aria-busy={submitting || undefined}

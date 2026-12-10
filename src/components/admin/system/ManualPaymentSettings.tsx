@@ -154,7 +154,7 @@ export function ManualPaymentSettings({ payments: p, ro }: { payments: Payments;
             <span className="text-caption text-warning">Add a UPI ID to show UPI at checkout</span>
           ) : null}
         </div>
-        <div className="grid gap-4 sm:grid-cols-[1fr_1fr_200px]">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_1fr_200px]">
           <div className="space-y-4">
             <Field id="st-vpa" label="UPI ID (VPA)" required={upi} error={errors["st-vpa"]}>
               <Input
@@ -246,7 +246,7 @@ export function ManualPaymentSettings({ payments: p, ro }: { payments: Payments;
             </span>
           ) : null}
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field id="st-acct-name" label="Account name" required error={errors["st-acct-name"]}>
             <Input
               id="st-acct-name"

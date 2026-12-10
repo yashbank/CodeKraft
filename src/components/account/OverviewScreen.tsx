@@ -278,7 +278,7 @@ export function OverviewScreen(props: OverviewScreenProps) {
               </CardContent>
             </Card>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Link
                 href={links.wishlist}
                 className="flex items-center gap-3 rounded-lg border border-border bg-surface p-4 shadow-1 hover:border-accent"
@@ -311,12 +311,12 @@ function OverviewSkeleton() {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Loading your dashboard">
       <Skeleton className="h-10 w-48" />
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
           <Skeleton key={i} className="h-28" />
         ))}
       </div>
-      <div className="grid gap-6 lg:grid-cols-[7fr_5fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[7fr_5fr]">
         <div className="space-y-3">
           {[0, 1, 2].map((i) => (
             <Skeleton key={i} className="h-24" />

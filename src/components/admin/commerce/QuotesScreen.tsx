@@ -431,7 +431,7 @@ export function QuotesScreen({
 
       <section
         aria-label={selected ? `Quote ${selected.title}` : "New quote"}
-        className="mt-8 grid gap-6 lg:grid-cols-12"
+        className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12"
       >
         <form
           ref={formRef}
@@ -454,7 +454,7 @@ export function QuotesScreen({
               instead.
             </Banner>
           ) : null}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field id="q-customer" label="Customer" required>
               {selected ? (
                 <Input

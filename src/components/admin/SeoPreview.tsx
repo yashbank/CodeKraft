@@ -10,7 +10,7 @@ export function SeoPreview({ input }: { input: PageMetaInput }) {
   return (
     <section aria-label="SEO preview" data-testid="seo-preview" className="space-y-3">
       <p className="text-body-sm font-semibold">SEO preview</p>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="min-w-0 rounded-md border border-border bg-canvas p-3">
           <p className="truncate text-caption text-fg-subtle" data-testid="seo-preview-url">
             {s.url}

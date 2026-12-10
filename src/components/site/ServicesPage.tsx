@@ -107,7 +107,7 @@ export function ServicesPage({ services, serviceOptions, intro }: ServicesPagePr
                   <h3 className="mt-8 text-overline tracking-wider text-fg-muted uppercase">
                     Deliverables
                   </h3>
-                  <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                  <ul className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-2">
                     {s.deliverables.map((d) => (
                       <li key={d} className="flex items-start gap-2.5 text-body text-fg">
                         <CheckIcon aria-hidden className="mt-1 size-4 shrink-0 text-success" />

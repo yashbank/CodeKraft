@@ -35,13 +35,13 @@ export function ProductTabs({ product }: { product: ProductDetail }) {
         <div className="space-y-8">
           <RichText html={p.descriptionHtml} />
           {p.benefits.length > 0 ? <ListBlock title="Benefits" items={p.benefits} /> : null}
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {p.targetAudience.length > 0 ? (
               <ListBlock title="Who it's for" items={p.targetAudience} />
             ) : null}
             {p.useCases.length > 0 ? <ListBlock title="Use cases" items={p.useCases} /> : null}
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {p.industries.length > 0 ? <ChipBlock title="Industries" items={p.industries} /> : null}
             {p.techStack.length > 0 ? <ChipBlock title="Tech stack" items={p.techStack} /> : null}
           </div>
@@ -57,7 +57,7 @@ export function ProductTabs({ product }: { product: ProductDetail }) {
       id: "features",
       label: "Features",
       content: (
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {p.features.map((f) => (
             <li
               key={f}
@@ -75,7 +75,7 @@ export function ProductTabs({ product }: { product: ProductDetail }) {
       id: "testimonials",
       label: "Testimonials",
       content: (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {p.testimonials.map((t) => (
             <li key={t.id}>
               <TestimonialCard testimonial={t} />
@@ -114,7 +114,7 @@ export function ProductTabs({ product }: { product: ProductDetail }) {
           {p.changelog.map((c, i) => (
             <li
               key={c.version}
-              className="grid gap-2 border-l-2 border-border pl-5 sm:grid-cols-[160px_1fr] sm:gap-6"
+              className="grid grid-cols-1 gap-2 border-l-2 border-border pl-5 sm:grid-cols-[160px_1fr] sm:gap-6"
             >
               <div className="flex items-center gap-2 sm:flex-col sm:items-start">
                 <Badge tone={i === 0 ? "accent" : "neutral"}>v{c.version}</Badge>

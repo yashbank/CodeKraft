@@ -86,7 +86,7 @@ export function ThemeStudio({
         </span>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {STUDIO_GROUPS.map((g) =>
           isCuratedKey(g.key) ? (
             <div key={g.key} className="sm:col-span-2">

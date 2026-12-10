@@ -30,7 +30,7 @@ export function Section({
 /** Labelled row inside a section (variant name on the left, samples on the right). */
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[160px_1fr] md:items-center">
+    <div className="grid grid-cols-1 gap-3 border-b border-border py-4 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[160px_1fr] md:items-center">
       <span className="text-overline font-semibold tracking-wider text-fg-muted uppercase">
         {label}
       </span>

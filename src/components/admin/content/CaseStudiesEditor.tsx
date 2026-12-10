@@ -369,7 +369,7 @@ export function CaseStudiesEditor({ caseStudies: initial }: { caseStudies: CaseS
               forceMount
               className="space-y-4 data-[state=inactive]:hidden"
             >
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field id="cs-title" label="Title" required>
                   <Input
                     id="cs-title"

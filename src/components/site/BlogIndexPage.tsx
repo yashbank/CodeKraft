@@ -86,7 +86,7 @@ export function BlogIndexPage({ posts, pageSize = 12, loading = false }: BlogInd
         {loading ? (
           <>
             <BlogTeaserCardSkeleton featured />
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4">
               {Array.from({ length: 6 }).map((_, i) => (
                 <li key={i}>
                   <BlogTeaserCardSkeleton />
@@ -109,7 +109,7 @@ export function BlogIndexPage({ posts, pageSize = 12, loading = false }: BlogInd
           <>
             <BlogTeaserCard post={featured} featured showProductLink headingLevel="h2" />
             {visible.length > 0 ? (
-              <ul className="ck-crossfade grid gap-4 md:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4">
+              <ul className="ck-crossfade grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 tv:grid-cols-4">
                 {visible.map((p) => (
                   <li key={p.slug}>
                     <BlogTeaserCard post={p} showProductLink className="h-full" />

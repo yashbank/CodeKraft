@@ -13,7 +13,7 @@ import { SITE, loginAs, q } from "./helpers";
 
 test.setTimeout(300_000);
 
-const WIDTHS_ALL = [320, 375, 768, 1024, 1280, 1920] as const;
+const WIDTHS_ALL = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920] as const;
 
 interface Finding {
   route: string;

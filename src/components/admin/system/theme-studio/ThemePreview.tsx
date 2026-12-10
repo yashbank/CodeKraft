@@ -47,7 +47,7 @@ export function ThemePreview({ values, theme }: { values: StudioValues; theme: T
       data-theme={theme}
       {...studioAttrs(values)}
       style={{ ...toStyle(previewVars(values, theme)), fontFamily: "var(--ck-font-body)" }}
-      className="bg-canvas text-fg grid gap-4 rounded-lg border border-border p-4 sm:grid-cols-2"
+      className="bg-canvas text-fg grid grid-cols-1 gap-4 rounded-lg border border-border p-4 sm:grid-cols-2"
     >
       <section
         data-sample="hero"

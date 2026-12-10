@@ -779,7 +779,7 @@ export function AdminUsers({
           <Banner tone="info">
             TOTP setup requires password confirmation. The controls below are currently disabled.
           </Banner>
-          <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[160px_1fr]">
             <div
               className="grid size-40 place-items-center rounded-md bg-inverse-fg text-caption text-inverse"
               aria-label="TOTP QR code (white tile)"

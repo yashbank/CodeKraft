@@ -281,7 +281,7 @@ export function AdjustmentsScreen({
           </div>
         </>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <form className="space-y-5 lg:col-span-8" onSubmit={(e) => e.preventDefault()}>
             <Field
               id="adj-reason"

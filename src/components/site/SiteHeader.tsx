@@ -166,7 +166,7 @@ export function SiteHeader({
                 <SheetHeader className="pb-2">
                   <SheetTitle className="sr-only">Menu</SheetTitle>
                   <SheetDescription className="sr-only">Site navigation</SheetDescription>
-                  <Wordmark className="h-5 text-fg" />
+                  <Wordmark className="h-5 w-auto self-start text-fg" />
                 </SheetHeader>
                 <nav aria-label="Primary" className="px-4">
                   <ul className="flex flex-col">

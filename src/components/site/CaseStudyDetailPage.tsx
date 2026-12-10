@@ -132,7 +132,7 @@ export function CaseStudyDetailPage({
               Results
             </h2>
             {s.metrics.length > 0 ? (
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {s.metrics.map((m, i) => (
                   <Reveal key={m.label} delay={i}>
                     <StatTile label={m.label} value={m.value} />
@@ -147,7 +147,7 @@ export function CaseStudyDetailPage({
               <h2 id="gallery" className="text-h2">
                 Gallery
               </h2>
-              <ul className="grid gap-4 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {s.gallery.map((g, i) => (
                   <Reveal as="li" key={g.id} delay={i}>
                     <Dialog>

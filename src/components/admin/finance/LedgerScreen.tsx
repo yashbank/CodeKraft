@@ -206,7 +206,7 @@ export function LedgerScreen({
       />
       {summary ? (
         <div
-          className="mb-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-4"
+          className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-4"
           aria-label="Finance summary (all time)"
         >
           <StatTile label="Gross sales (list price)" value={inr(summary.grossSalesMinor)} />
@@ -227,7 +227,7 @@ export function LedgerScreen({
           />
         </div>
       ) : null}
-      <div className="mb-4 grid gap-3 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-4">
         <StatTile label="Σ credits" value={inr(credits)} />
         <StatTile label="Σ debits" value={inr(debits)} deltaTone="danger" />
         <StatTile label="Net" value={inr(net)} />
@@ -395,7 +395,7 @@ export function LedgerScreen({
                                 <p className="mb-2 text-body-sm font-semibold">
                                   Posting {e.ref} · {siblings.length + 1} entries
                                 </p>
-                                <ul className="grid gap-1 text-body-sm sm:grid-cols-2 lg:grid-cols-3">
+                                <ul className="grid grid-cols-1 gap-1 text-body-sm sm:grid-cols-2 lg:grid-cols-3">
                                   {[e, ...siblings]
                                     .sort((a, b) => a.seq - b.seq)
                                     .map((s) => (
