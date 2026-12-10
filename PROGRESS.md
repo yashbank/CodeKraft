@@ -46,3 +46,4 @@ BUG-039 (admin Content > Services, new/unpublished rows not visible on public /s
 ## Responsive pass (branch fix/responsive)
 - Fixed mobile product page overflow (thumbnail row widening implicit grid column), drawer logo stretch, video thumbnail crop, admin assignee label clip; added grid-cols-1 to responsive grids.
 - p22 responsive audit 74/74 (320-1920px), unit 2231, tsc/lint clean. Integration and other e2e not run. Not deployed.
+- Verified against live content; gallery now shows full image (object-contain). Gate: all green on integration rerun (550/550; one ownership-at-paid-time flake on first run), unit 2231, build ok.

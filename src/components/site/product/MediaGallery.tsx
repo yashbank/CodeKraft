@@ -86,7 +86,7 @@ export function MediaGallery({
               src={active.url}
               alt={active.alt}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(min-width:1024px) 60vw, 100vw"
             />
           </div>
@@ -156,7 +156,7 @@ export function MediaGallery({
                   />
                 ) : m.url ? (
                   <div className="relative" style={{ aspectRatio: "16/10" }}>
-                    <Image src={m.url} alt="" fill className="object-cover" sizes="96px" />
+                    <Image src={m.url} alt="" fill className="object-contain" sizes="96px" />
                   </div>
                 ) : (
                   <MediaPlaceholder
