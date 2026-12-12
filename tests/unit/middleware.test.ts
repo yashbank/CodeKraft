@@ -145,9 +145,11 @@ describe("PDF preview framing (P2-04)", () => {
     );
     expect(pdf.headers.get("X-Frame-Options")).toBe("SAMEORIGIN");
     expect(pdf.headers.get(HDR)).toContain("frame-ancestors 'self'");
+    expect(pdf.headers.get(HDR)).toContain("object-src 'self'");
     const other = await middleware(req("http://localhost:3000/", "localhost:3000"));
     expect(other.headers.get("X-Frame-Options")).toBe("DENY");
     expect(other.headers.get(HDR)).toContain("frame-ancestors 'none'");
+    expect(other.headers.get(HDR)).toContain("object-src 'none'");
   });
 });
 

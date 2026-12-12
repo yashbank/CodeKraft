@@ -72,6 +72,9 @@ export function buildCsp(
   themeHash: string,
   frameAncestors = "'none'",
   nonceable = true,
+  // The inline PDF preview needs the browser's PDF viewer, which `object-src 'none'` on the PDF
+  // response itself blocks ("This content is blocked"); only the framable product-media route opens it.
+  objectSrc = "'none'",
 ): { header: string; policy: string } {
   const dev = process.env.NODE_ENV !== "production";
   const media = originOf(process.env.NEXT_PUBLIC_MEDIA_BASE_URL);
@@ -108,7 +111,7 @@ export function buildCsp(
     // Video and audio uploaded to R2 play from the media host (default-src would otherwise block them).
     `media-src ${list("'self'", "blob:", media, r2)}`,
     `frame-src ${list("'self'", ...razorpayApi, media, ...videoEmbedHosts)}`,
-    "object-src 'none'",
+    `object-src ${objectSrc}`,
     "base-uri 'self'",
     "form-action 'self' https://api.razorpay.com https://checkout.razorpay.com",
     `frame-ancestors ${frameAncestors}`,
@@ -174,6 +177,7 @@ export async function middleware(req: NextRequest): Promise<NextResponse> {
     await getThemeScriptHash(),
     framable ? "'self'" : "'none'",
     isNonceable(pathname, kind, twin !== null),
+    framable ? "'self'" : "'none'",
   );
   const reqHeaders = new Headers(req.headers);
   // Next.js reads the nonce from the request CSP header to stamp its own inline scripts.

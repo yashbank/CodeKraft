@@ -197,12 +197,25 @@ function PdfList({ pdfs }: { pdfs: MediaItem[] }) {
             </a>
           </div>
           {pdfs.length <= 2 ? (
-            <iframe
-              src={m.url}
-              title={`${m.caption ?? m.alt ?? "PDF"} preview`}
-              loading="lazy"
-              className="mt-3 h-[480px] w-full rounded-md border border-border bg-surface"
-            />
+            <>
+              {/* Phone browsers cannot show a PDF inside a frame, so phones get an open button instead. */}
+              <a
+                href={m.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex flex-col items-center gap-2 rounded-md border border-dashed border-border bg-surface px-4 py-8 text-center text-body-sm text-fg-muted md:hidden"
+              >
+                <FileTextIcon aria-hidden className="size-8 text-accent" />
+                <span>Tap to open the full presentation</span>
+                <span className="font-medium text-accent">Open presentation</span>
+              </a>
+              <iframe
+                src={m.url}
+                title={`${m.caption ?? m.alt ?? "PDF"} preview`}
+                loading="lazy"
+                className="mt-3 hidden h-[480px] w-full rounded-md border border-border bg-surface md:block"
+              />
+            </>
           ) : null}
         </div>
       ))}
