@@ -55,6 +55,9 @@ export function SplitEditor({
   const total = value.lines.reduce((s, l) => s + l.bps, 0);
   const grandTotal = value.companyCutBps + total;
   const ok = grandTotal === 10000;
+  // One row per partner: the server rejects the same partner twice.
+  const usedIds = new Set(value.lines.map((l) => l.partnerId));
+  const nextPartner = partners.find((p) => !usedIds.has(p.id));
   const update = (patch: Partial<SplitValue>) => onChange({ ...value, ...patch });
   const setLine = (i: number, patch: Partial<SplitLine>) =>
     update({ lines: value.lines.map((l, j) => (j === i ? { ...l, ...patch } : l)) });
@@ -99,7 +102,11 @@ export function SplitEditor({
               </SelectTrigger>
               <SelectContent>
                 {partners.map((p) => (
-                  <SelectItem key={p.id} value={p.id}>
+                  <SelectItem
+                    key={p.id}
+                    value={p.id}
+                    disabled={p.id !== line.partnerId && usedIds.has(p.id)}
+                  >
                     {p.name}
                   </SelectItem>
                 ))}
@@ -132,11 +139,12 @@ export function SplitEditor({
           type="button"
           variant="outline"
           size="sm"
+          disabled={!nextPartner}
           onClick={() =>
             update({
               lines: [
                 ...value.lines,
-                { partnerId: partners[0]?.id ?? "", partnerName: partners[0]?.name ?? "", bps: 0 },
+                { partnerId: nextPartner?.id ?? "", partnerName: nextPartner?.name ?? "", bps: 0 },
               ],
             })
           }

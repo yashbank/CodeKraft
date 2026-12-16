@@ -31,7 +31,7 @@ import { Field, RichTextField } from "../RichTextField";
 import { SeoPreview } from "../SeoPreview";
 import { RowActions } from "../RowActions";
 import { ContentEditorFrame } from "./ContentEditorFrame";
-import { fromPlainText, toPlainText } from "@/modules/content/plain-text";
+import { fromPlainText, toEditorText } from "@/modules/content/plain-text";
 import { slugify } from "@/modules/catalog/slugs";
 import {
   SEO_DESCRIPTION_HINT,
@@ -281,7 +281,7 @@ export function BlogEditor({ posts: initial, productsWithoutBlog }: AdminBlogLis
               id="blog-body"
               name="body"
               label="Body"
-              defaultValue={post ? toPlainText(post.bodyJson) : ""}
+              defaultValue={post ? toEditorText(post.bodyJson) : ""}
             />
             <div className="space-y-2">
               <Label>Cover image</Label>

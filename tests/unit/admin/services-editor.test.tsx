@@ -69,3 +69,35 @@ describe("ServicesEditor save (BUG-060)", () => {
     await waitFor(() => expect(screen.queryByRole("button", { name: /^save$/i })).toBeNull());
   });
 });
+
+describe("ServicesEditor keeps the body text", () => {
+  const service = {
+    id: "s1",
+    title: "Web apps",
+    slug: "web-apps",
+    summary: "A summary",
+    icon: "code",
+    deliverables: ["Design"],
+    body: "First paragraph.\n\nSecond paragraph.",
+    position: 3,
+    published: true,
+  };
+  const bodyJson = {
+    type: "doc",
+    content: [
+      { type: "paragraph", content: [{ type: "text", text: "First paragraph." }] },
+      { type: "paragraph", content: [{ type: "text", text: "Second paragraph." }] },
+    ],
+  };
+
+  it("keeps the body and position when only the published switch is used", async () => {
+    const { saveService } = await import("@/modules/content/admin-mutations");
+    render(<ServicesEditor services={[service]} />);
+    fireEvent.click(screen.getByRole("switch", { name: "Published: Web apps" }));
+    await waitFor(() =>
+      expect(saveService).toHaveBeenCalledWith(
+        expect.objectContaining({ bodyJson, position: 3, published: false }),
+      ),
+    );
+  });
+});

@@ -36,7 +36,7 @@ function slugify(v: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-type Row = ServiceRow & { position?: number };
+type Row = ServiceRow;
 
 /** SCR-ADM-24 — sortable services list with the editing sheet (no prices, BR-01) and live preview card. */
 export function ServicesEditor({ services: initial }: { services: ServiceRow[] }) {
@@ -98,6 +98,7 @@ export function ServicesEditor({ services: initial }: { services: ServiceRow[] }
         summary: svc.summary ?? "",
         icon: svc.icon ?? "sparkles",
         deliverables: svc.deliverables ?? [],
+        body: String(data.get("body") ?? ""),
         published: svc.published,
         position: svc.position,
       };
@@ -185,7 +186,7 @@ export function ServicesEditor({ services: initial }: { services: ServiceRow[] }
                       title: s.title,
                       summary: s.summary,
                       deliverables: s.deliverables,
-                      bodyJson: fromPlainText(""),
+                      bodyJson: fromPlainText(s.body),
                       icon: s.icon,
                       position: s.position ?? i,
                       published: v,
@@ -280,7 +281,13 @@ export function ServicesEditor({ services: initial }: { services: ServiceRow[] }
                 Add line
               </Button>
             </fieldset>
-            <RichTextField id="sv-body" name="body" label="Body" rows={4} />
+            <RichTextField
+              id="sv-body"
+              name="body"
+              label="Body"
+              rows={6}
+              defaultValue={current?.body}
+            />
             <div className="flex items-center gap-2">
               <Switch id="sv-pub" checked={published} onCheckedChange={setPublished} />
               <Label htmlFor="sv-pub">Published</Label>
