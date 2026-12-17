@@ -19,6 +19,7 @@ import { toneFromSlug } from "@/lib/media-tone";
 import { getProductBySlugQuery } from "@/modules/catalog/queries";
 import type { Currency } from "@/lib/money";
 import { renderToHtml, toPlainText } from "@/modules/content/render";
+import { toEditorText } from "@/modules/content/plain-text";
 import type { RichTextDoc } from "@/modules/_shared/zod";
 import type { ChangelogJson } from "../../../../drizzle/schema/catalog";
 
@@ -133,7 +134,10 @@ async function loadProduct(slug: string, currency: Currency): Promise<ProductDet
     targetAudience: p.targetAudience.map((a) => a.title),
     useCases: p.useCases.map((u) => u.title),
     requirements: p.requirements
-      ? [toPlainText(p.requirements as unknown as RichTextDoc)].filter(Boolean)
+      ? toEditorText(p.requirements as unknown as RichTextDoc)
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
       : [],
     features: p.features.map((f) => f.title),
     offerings,

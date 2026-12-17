@@ -30,6 +30,7 @@ import { formatDate, formatDateTime } from "../format";
 import { Field, RichTextField } from "../RichTextField";
 import { RowActions } from "../RowActions";
 import type { CaseStudyRow } from "../types";
+import { ChipInput } from "../catalog/ChipInput";
 import { ContentEditorFrame } from "./ContentEditorFrame";
 import { resolveEditing } from "./case-study-sync";
 import { fromPlainText } from "@/modules/content/plain-text";
@@ -55,7 +56,6 @@ export function CaseStudiesEditor({ caseStudies: initial }: { caseStudies: CaseS
   const [status, setStatus] = React.useState<"draft" | "published" | null>(null);
   const [editing, setEditing] = React.useState<CaseStudyRow | null>(caseStudies[0] ?? null);
   const [tech, setTech] = React.useState<string[]>(editing?.tech ?? []);
-  const [techDraft, setTechDraft] = React.useState("");
   const [saving, setSaving] = React.useState(false);
   const [cover, setCover] = React.useState<{ mediaId?: string; url?: string }>({
     mediaId: editing?.coverMediaId,
@@ -92,7 +92,6 @@ export function CaseStudiesEditor({ caseStudies: initial }: { caseStudies: CaseS
   function openEdit(c: CaseStudyRow | null) {
     setEditing(c);
     setTech(c?.tech ?? []);
-    setTechDraft("");
     setCover({ mediaId: c?.coverMediaId, url: c?.coverUrl });
     setGallery(c?.gallery ?? []);
   }
@@ -416,32 +415,7 @@ export function CaseStudiesEditor({ caseStudies: initial }: { caseStudies: CaseS
                   />
                 </Field>
                 <Field id="cs-tech" label="Tech stack" className="sm:col-span-2">
-                  <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-border-strong bg-surface px-2 py-1">
-                    {tech.map((t) => (
-                      <Badge
-                        key={t}
-                        tone="accent"
-                        className="cursor-pointer"
-                        onClick={() => setTech((l) => l.filter((x) => x !== t))}
-                      >
-                        {t} ×
-                      </Badge>
-                    ))}
-                    <Input
-                      id="cs-tech"
-                      placeholder="Add tag"
-                      className="h-7 w-32 border-0 px-1"
-                      value={techDraft}
-                      onChange={(e) => setTechDraft(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && techDraft.trim()) {
-                          e.preventDefault();
-                          setTech((l) => Array.from(new Set([...l, techDraft.trim()])));
-                          setTechDraft("");
-                        }
-                      }}
-                    />
-                  </div>
+                  <ChipInput id="cs-tech" items={tech} onChange={setTech} placeholder="Add tech" />
                 </Field>
               </div>
               <RichTextField

@@ -26,7 +26,7 @@ import { DataToolbar } from "../DataToolbar";
 import { Field } from "../RichTextField";
 import type { FaqItem } from "../types";
 import { ContentEditorFrame, moveItem, SortableRow } from "./ContentEditorFrame";
-import { fromPlainText, toPlainText } from "@/modules/content/plain-text";
+import { fromPlainText, toEditorText } from "@/modules/content/plain-text";
 import type { RichTextDoc } from "@/modules/_shared/zod";
 import { removeFaq, reorderFaqsList, saveFaq } from "@/modules/content/admin-mutations";
 
@@ -77,7 +77,7 @@ export function FaqsEditor({ faqs: initial, products }: { faqs: FaqItem[]; produ
     const saved: FaqItem = {
       id: result.data.faq.id,
       question: result.data.faq.question,
-      answer: toPlainText(result.data.faq.answerJson as unknown as RichTextDoc),
+      answer: toEditorText(result.data.faq.answerJson as unknown as RichTextDoc),
       scope: result.data.faq.scope,
       product: f?.product,
       published: result.data.faq.published,

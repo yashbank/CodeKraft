@@ -406,7 +406,9 @@ export const PRODUCT_EDITOR: ProductEditorData = {
     "CSV export",
   ],
   benefits: ["Fewer back complaints", "Measurable posture habits"],
+  industry: ["Software studios"],
   techStack: ["Next.js", "Postgres", "Redis"],
+  requirements: "Any modern web browser",
   liveDemoUrl: "https://demo.fitdesk.example",
   media: [
     {
@@ -2758,6 +2760,7 @@ export const SERVICES: ServiceRow[] = [
     summary: "Web platforms and internal tools built to spec.",
     icon: "code",
     deliverables: ["Discovery workshop", "Architecture note", "Weekly demos"],
+    body: "How we work on this service.",
     published: true,
   },
   {
@@ -2767,6 +2770,7 @@ export const SERVICES: ServiceRow[] = [
     summary: "Connect payments, CRMs, ERPs and messaging.",
     icon: "plug",
     deliverables: ["Integration map", "Sandbox tests"],
+    body: "How we work on this service.",
     published: true,
   },
   {
@@ -2776,6 +2780,7 @@ export const SERVICES: ServiceRow[] = [
     summary: "Move data and users off legacy systems safely.",
     icon: "move",
     deliverables: ["Migration plan", "Dry run", "Cut-over"],
+    body: "How we work on this service.",
     published: true,
   },
   {
@@ -2785,6 +2790,7 @@ export const SERVICES: ServiceRow[] = [
     summary: "Roll out our products in your organisation.",
     icon: "rocket",
     deliverables: ["Onboarding", "SSO"],
+    body: "How we work on this service.",
     published: true,
   },
   {
@@ -2794,6 +2800,7 @@ export const SERVICES: ServiceRow[] = [
     summary: "Tokens, components and docs for product teams.",
     icon: "palette",
     deliverables: ["Token sheet", "Component library"],
+    body: "How we work on this service.",
     published: false,
   },
 ];

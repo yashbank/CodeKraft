@@ -57,7 +57,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { SEMVER_PATTERN } from "@/modules/catalog/contracts";
 import { slugify } from "@/modules/catalog/slugs";
-import { fromPlainText, toPlainText } from "@/modules/content/plain-text";
+import { fromPlainText, toEditorText } from "@/modules/content/plain-text";
 import {
   createProduct,
   createProductVersion,
@@ -111,6 +111,7 @@ import type {
   ProductVersionRow,
   TestimonialItem,
 } from "../types";
+import { ChipInput } from "./ChipInput";
 import { SplitEditor, splitSummary, type SplitValue } from "./SplitEditor";
 
 const TABS = [
@@ -246,7 +247,7 @@ export function ProductEditor({
   const [tags, setTags] = React.useState<string[]>(product.tags);
   const [newTag, setNewTag] = React.useState("");
   const [techStack, setTechStack] = React.useState<string[]>(product.techStack);
-  const [newTech, setNewTech] = React.useState("");
+  const [industry, setIndustry] = React.useState<string[]>(product.industry);
   const [features, setFeatures] = React.useState<string[]>(product.features);
   const [benefits, setBenefits] = React.useState<string[]>(product.benefits);
   const [faqs, setFaqs] = React.useState<Array<FaqItem & { isNew?: boolean }>>(
@@ -330,11 +331,6 @@ export function ProductEditor({
     if (v && !tags.includes(v)) setTags((l) => [...l, v]);
     setNewTag("");
   }
-  function addTech() {
-    const v = newTech.trim();
-    if (v && !techStack.includes(v)) setTechStack((l) => [...l, v]);
-    setNewTech("");
-  }
 
   async function saveBasics(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -408,6 +404,7 @@ export function ProductEditor({
     const data = new FormData(e.currentTarget);
     const description = String(data.get("description") ?? "");
     const liveDemoUrl = String(data.get("liveDemoUrl") ?? "").trim();
+    const requirements = String(data.get("requirements") ?? "");
     setSavingTab("content");
     const result = await updateProduct({
       productId,
@@ -416,7 +413,9 @@ export function ProductEditor({
         descriptionJson: description.trim().length > 0 ? fromPlainText(description) : null,
         features: features.map((title) => ({ title })),
         benefits: benefits.map((title) => ({ title })),
+        industry,
         techStack,
+        requirementsJson: requirements.trim().length > 0 ? fromPlainText(requirements) : null,
         liveDemoUrl: liveDemoUrl.length > 0 ? liveDemoUrl : null,
       },
     });
@@ -1004,7 +1003,7 @@ export function ProductEditor({
       result.data.faqs.map((f) => ({
         id: f.id,
         question: f.question,
-        answer: toPlainText(f.answer as never),
+        answer: toEditorText(f.answer as never),
         scope: "product",
         published: true,
       })),
@@ -1028,7 +1027,7 @@ export function ProductEditor({
       result.data.faqs.map((f) => ({
         id: f.id,
         question: f.question,
-        answer: toPlainText(f.answer as never),
+        answer: toEditorText(f.answer as never),
         scope: "product",
         published: true,
       })),
@@ -1425,53 +1424,36 @@ export function ProductEditor({
                   id="p-industry"
                   label="Industry"
                   optional
-                  hint="Industry tagging for this product."
+                  hint="Enter to add, click × to remove."
                 >
-                  <Input
+                  <ChipInput
                     id="p-industry"
-                    placeholder="Add industries"
-                    disabled
-                    title="Not available yet"
+                    items={industry}
+                    onChange={setIndustry}
+                    placeholder="Add industry"
                   />
                 </Field>
                 <Field id="p-tech" label="Tech stack" hint="Enter to add, click × to remove.">
-                  <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-border-strong bg-surface px-2 py-1">
-                    {techStack.map((t) => (
-                      <Badge key={t} tone="accent" className="gap-1 pr-1">
-                        {t}
-                        <button
-                          type="button"
-                          aria-label={`Remove ${t}`}
-                          onClick={() => setTechStack((l) => l.filter((x) => x !== t))}
-                          className="grid size-4 place-items-center rounded-full hover:bg-danger-soft"
-                        >
-                          ×
-                        </button>
-                      </Badge>
-                    ))}
-                    <Input
-                      id="p-tech"
-                      value={newTech}
-                      onChange={(e) => setNewTech(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          addTech();
-                        }
-                      }}
-                      placeholder="Add"
-                      className="h-7 w-24 border-0 px-1"
-                    />
-                  </div>
+                  <ChipInput
+                    id="p-tech"
+                    items={techStack}
+                    onChange={setTechStack}
+                    placeholder="Add tech"
+                  />
                 </Field>
               </div>
               <Field
                 id="p-req"
                 label="Requirements"
                 optional
-                hint="System or technical requirements."
+                hint="One per line. Shown on the product page."
               >
-                <Textarea id="p-req" rows={3} disabled title="Not available yet" />
+                <Textarea
+                  id="p-req"
+                  name="requirements"
+                  rows={4}
+                  defaultValue={product.requirements}
+                />
               </Field>
               <Field
                 id="p-demo"
@@ -2135,6 +2117,23 @@ export function ProductEditor({
                 </TableBody>
               </Table>
             </div>
+            {product.partners.length === 0 ? (
+              <Banner tone="warning" title="No partners to share with yet">
+                Only people saved as partners can get a share. Add them once in{" "}
+                <Link href="/admin/finance/partners" className="text-accent underline">
+                  Finance → Partners
+                </Link>
+                , then come back to set the split.
+              </Banner>
+            ) : (
+              <p className="text-body-sm text-fg-muted">
+                Someone missing from the list?{" "}
+                <Link href="/admin/finance/partners" className="text-accent underline">
+                  Add them as a partner
+                </Link>{" "}
+                first.
+              </p>
+            )}
             {proposing && product.partners.length > 0 ? (
               <ProposeSplitForm
                 split={split}

@@ -317,7 +317,7 @@ export class DefaultCatalogService implements CatalogService {
       if (patch.industry !== undefined) updateData.industry = patch.industry;
       if (patch.techStack !== undefined) updateData.techStack = patch.techStack;
       if (patch.requirementsJson !== undefined)
-        updateData.requirementsJson = patch.requirementsJson ?? undefined;
+        updateData.requirementsJson = patch.requirementsJson;
       if (patch.liveDemoUrl !== undefined) updateData.liveDemoUrl = patch.liveDemoUrl;
       if (patch.seoTitle !== undefined) updateData.seoTitle = patch.seoTitle;
       if (patch.seoDescription !== undefined) updateData.seoDescription = patch.seoDescription;
