@@ -20,7 +20,7 @@
  */
 import type { StatusValue } from "@/lib/status-tone";
 import type { RichTextDoc } from "@/modules/_shared/zod";
-import { toPlainText } from "@/modules/content/plain-text";
+import { toEditorText } from "@/modules/content/plain-text";
 import type {
   CategoryNode as CatalogCategoryNode,
   ProductAdminGraph,
@@ -147,7 +147,7 @@ export function mapProductGraphToEditorData(
       downloadCap: o.deliveryConfig.downloadCap,
       accessMonths: o.deliveryConfig.accessMonths,
       updatePolicy: o.deliveryConfig.updatePolicy ?? "all_free",
-      instructionsText: toPlainText(asRichText(o.deliveryConfig.instructionsJson ?? null)),
+      instructionsText: toEditorText(asRichText(o.deliveryConfig.instructionsJson ?? null)),
       repoUrl: o.deliveryConfig.repoUrl,
       appUrl: o.deliveryConfig.appUrl,
       customerHosted: o.deliveryConfig.customerHosted,
@@ -188,7 +188,7 @@ export function mapProductGraphToEditorData(
   const faqs: FaqItem[] = graph.faqs.map((f) => ({
     id: f.id,
     question: f.question,
-    answer: toPlainText(asRichText(f.answer)),
+    answer: toEditorText(asRichText(f.answer)),
     scope: "product",
     published: true,
   }));
@@ -204,10 +204,12 @@ export function mapProductGraphToEditorData(
     status: product.status,
     flags,
     currentVersion: product.currentVersion ?? "",
-    description: toPlainText(asRichText(product.descriptionJson)),
+    description: toEditorText(asRichText(product.descriptionJson)),
     features: (product.features ?? []).map((b) => b.title),
     benefits: (product.benefits ?? []).map((b) => b.title),
+    industry: product.industry ?? [],
     techStack: product.techStack,
+    requirements: toEditorText(asRichText(product.requirementsJson)),
     liveDemoUrl: product.liveDemoUrl ?? undefined,
     media,
     storageUsedMb: 0,
@@ -224,7 +226,7 @@ export function mapProductGraphToEditorData(
       title: graph.blog?.title ?? "",
       slug: graph.blog?.slug ?? "",
       excerpt: graph.blog?.excerpt ?? "",
-      body: graph.blog?.bodyJson ? toPlainText(asRichText(graph.blog.bodyJson)) : "",
+      body: graph.blog?.bodyJson ? toEditorText(asRichText(graph.blog.bodyJson)) : "",
       coverMediaId: graph.blog?.coverMediaId ?? undefined,
       coverUrl: graph.media.find((m) => m.mediaId === graph.blog?.coverMediaId)?.url || undefined,
       seoTitle: graph.blog?.seoTitle ?? "",

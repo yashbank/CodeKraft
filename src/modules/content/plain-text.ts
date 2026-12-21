@@ -28,6 +28,48 @@ export function toPlainText(doc: RichTextDoc | RichTextNode | null | undefined):
   return pieces.join(" ").replace(/\s+/g, " ").trim();
 }
 
+/** Block nodes that only group other blocks; their children become separate paragraphs. */
+const CONTAINER_NODES = new Set([
+  "doc",
+  "bulletList",
+  "orderedList",
+  "listItem",
+  "blockquote",
+  "table",
+  "tableRow",
+  "tableCell",
+  "tableHeader",
+]);
+
+/**
+ * Inverse of `fromPlainText`, for filling an admin textarea: keeps paragraph and line breaks.
+ * `toPlainText` collapses them (right for search and teasers), so using it here merged every
+ * paragraph into one the next time the form was saved.
+ */
+export function toEditorText(doc: RichTextDoc | RichTextNode | null | undefined): string {
+  if (!doc) return "";
+  const blocks: string[] = [];
+
+  function inline(node: RichTextNode | RichTextDoc): string {
+    if ("text" in node && typeof node.text === "string") return node.text;
+    if (node.type === "hardBreak") return "\n";
+    const children = "content" in node && Array.isArray(node.content) ? node.content : [];
+    return children.map(inline).join("");
+  }
+  function walk(node: RichTextNode | RichTextDoc) {
+    if (CONTAINER_NODES.has(node.type)) {
+      const children = "content" in node && Array.isArray(node.content) ? node.content : [];
+      children.forEach(walk);
+      return;
+    }
+    const text = inline(node).trim();
+    if (text) blocks.push(text);
+  }
+
+  walk(doc);
+  return blocks.join("\n\n");
+}
+
 /**
  * Minimal plain-text → Tiptap doc bridge for the admin RichTextField, which is a plain
  * textarea until the real Tiptap editor lands (see RichTextField's own doc comment). Splits on

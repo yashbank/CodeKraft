@@ -201,7 +201,10 @@ export interface ProductEditorData {
   description: string;
   features: string[];
   benefits: string[];
+  industry: string[];
   techStack: string[];
+  /** Plain text, one requirement per line. */
+  requirements: string;
   liveDemoUrl?: string;
   media: MediaItem[];
   storageUsedMb: number;
@@ -851,6 +854,9 @@ export interface ServiceRow {
   summary: string;
   icon: string;
   deliverables: string[];
+  /** Plain text, blank line between paragraphs. */
+  body: string;
+  position?: number;
   published: boolean;
 }
 

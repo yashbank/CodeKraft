@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toPlainText } from "@/modules/content/render";
+import { fromPlainText, toEditorText } from "@/modules/content/plain-text";
 import type { RichTextDoc } from "@/modules/_shared/zod";
 
 describe("Plain-text extraction (P3.10)", () => {
@@ -54,5 +55,31 @@ describe("Plain-text extraction (P3.10)", () => {
     expect(toPlainText(null)).toBe("");
     expect(toPlainText(undefined)).toBe("");
     expect(toPlainText({ type: "doc" })).toBe("");
+  });
+});
+
+describe("toEditorText", () => {
+  it("round-trips paragraphs and line breaks through a save", () => {
+    const text = "First paragraph.\n\nSecond one,\nwith a line break.\n\nThird.";
+    expect(toEditorText(fromPlainText(text))).toBe(text);
+  });
+
+  it("gives each list item and heading its own paragraph", () => {
+    const p = (text: string) => ({ type: "paragraph", content: [{ type: "text", text }] });
+    const doc = {
+      type: "doc",
+      content: [
+        { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "Title" }] },
+        {
+          type: "bulletList",
+          content: [
+            { type: "listItem", content: [p("One")] },
+            { type: "listItem", content: [p("Two")] },
+          ],
+        },
+      ],
+    } as RichTextDoc;
+    expect(toEditorText(doc)).toBe("Title\n\nOne\n\nTwo");
+    expect(toEditorText(null)).toBe("");
   });
 });

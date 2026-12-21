@@ -32,7 +32,9 @@ const EMPTY_PRODUCT: ProductEditorData = {
   description: "",
   features: [],
   benefits: [],
+  industry: [],
   techStack: [],
+  requirements: "",
   liveDemoUrl: undefined,
   media: [],
   storageUsedMb: 0,
@@ -76,7 +78,9 @@ export default async function AdminProductEditorPage({ params }: PageProps) {
   const categories = catalogCategories.map(mapCategoryNode);
   const partners =
     "data" in partnersResult && partnersResult.ok
-      ? partnersResult.data.items.map((p) => ({ id: p.id, name: p.displayName }))
+      ? partnersResult.data.items
+          .filter((p) => p.active)
+          .map((p) => ({ id: p.id, name: p.displayName }))
       : [];
 
   let product: ProductEditorData;

@@ -37,7 +37,8 @@ import {
   testimonials,
   users,
 } from "../../../drizzle/schema";
-import { renderToHtml, toPlainText } from "./render";
+import { renderToHtml } from "./render";
+import { toEditorText, toPlainText } from "./plain-text";
 import { parseSectionStyle, type SectionStyle } from "./section-style";
 import type {
   ContentService,
@@ -1368,6 +1369,8 @@ export class DefaultContentService implements ContentService {
       summary: s.summary ?? "",
       icon: s.icon ?? "sparkles",
       deliverables: s.deliverables ?? [],
+      body: toEditorText(s.bodyJson as unknown as RichTextDoc),
+      position: s.position,
       published: s.published,
     }));
   }
@@ -1393,9 +1396,9 @@ export class DefaultContentService implements ContentService {
       resultHighlight: c.resultHighlight ?? "",
       seoTitle: c.seoTitle ?? "",
       seoDescription: c.seoDescription ?? "",
-      problem: toPlainText(c.problemJson as unknown as RichTextDoc),
-      solution: toPlainText(c.solutionJson as unknown as RichTextDoc),
-      results: toPlainText(c.resultsJson as unknown as RichTextDoc),
+      problem: toEditorText(c.problemJson as unknown as RichTextDoc),
+      solution: toEditorText(c.solutionJson as unknown as RichTextDoc),
+      results: toEditorText(c.resultsJson as unknown as RichTextDoc),
       gallery: (c.gallery ?? []).map((g) => ({
         mediaId: g.mediaId,
         alt: g.alt,
@@ -1466,7 +1469,7 @@ export class DefaultContentService implements ContentService {
     return rows.map((r: (typeof rows)[number]) => ({
       id: r.faq.id,
       question: r.faq.question,
-      answer: toPlainText(r.faq.answerJson as unknown as RichTextDoc),
+      answer: toEditorText(r.faq.answerJson as unknown as RichTextDoc),
       scope: r.faq.scope,
       product: r.productName ?? undefined,
       published: r.faq.published,
@@ -1509,7 +1512,7 @@ export class DefaultContentService implements ContentService {
         eyebrow: c.eyebrow ?? undefined,
         title: c.title,
         subtitle: c.subtitle ?? undefined,
-        body: toPlainText(c.bodyJson as unknown as RichTextDoc),
+        body: toEditorText(c.bodyJson as unknown as RichTextDoc),
         published: c.published,
         poster,
         posterMediaId: c.media?.posterMediaId ?? undefined,
@@ -1560,7 +1563,7 @@ export class DefaultContentService implements ContentService {
         version: p.version,
         publishedAt: p.publishedAt ? p.publishedAt.toISOString() : "",
         hasDraft,
-        body: toPlainText(p.bodyJson as unknown as RichTextDoc),
+        body: toEditorText(p.bodyJson as unknown as RichTextDoc),
         effectiveDate: p.publishedAt ? p.publishedAt.toISOString().slice(0, 10) : "",
         checklist: [],
         history: versions.map((v: (typeof versions)[number]) => ({
