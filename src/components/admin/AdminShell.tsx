@@ -33,6 +33,7 @@ import {
   UserCogIcon,
   UsersIcon,
   type LucideIcon,
+  ListTodoIcon,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -122,6 +123,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: "Dashboard", route: "/dashboard", icon: LayoutDashboardIcon },
       { label: "Approvals", route: "/approvals", icon: ClipboardCheckIcon, badge: "approvals" },
       { label: "Notifications", route: "/notifications", icon: BellIcon, badge: "notifications" },
+      { label: "Tasks", route: "/tasks", icon: ListTodoIcon },
     ],
   },
   {

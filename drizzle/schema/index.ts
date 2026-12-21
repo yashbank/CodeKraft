@@ -22,3 +22,5 @@ export * from "./notifications";
 export * from "./ops";
 // cross-domain relations (P2.4)
 export * from "./relations";
+// admin workspace (Tasks) — isolated ws_* tables
+export * from "./workspace";

@@ -42,4 +42,18 @@ describe("admin route guard", () => {
       expect.arrayContaining(["/finance/ledger", "/admin-users", "/audit"]),
     );
   });
+
+  it("tasks workspace is super_admin only (route and nav)", () => {
+    for (const p of ["/admin/tasks", "/admin/tasks/abc"]) {
+      expect(canOpenAdminRoute(["super_admin"], p)).toBe(true);
+      expect(canOpenAdminRoute(["admin"], p)).toBe(false);
+      expect(canOpenAdminRoute(["staff"], p)).toBe(false);
+    }
+    const routes = (r: "super_admin" | "admin") =>
+      filterAdminNav(ADMIN_NAV, [r]).flatMap((g) =>
+        g.items.flatMap((i) => ("children" in i ? i.children.map((c) => c.route) : [i.route])),
+      );
+    expect(routes("super_admin")).toContain("/tasks");
+    expect(routes("admin")).not.toContain("/tasks");
+  });
 });

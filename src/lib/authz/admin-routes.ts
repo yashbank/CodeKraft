@@ -5,7 +5,7 @@
  */
 import { ADMIN_CLASS_ROLES, permissionsForRoles, type Permission, type Role } from "./permissions";
 
-type Needs = Permission | "admin_class";
+type Needs = Permission | "admin_class" | "super_admin";
 
 // Longest prefix wins. Paths are relative to /admin.
 const ADMIN_ROUTE_PERMISSIONS: ReadonlyArray<readonly [string, Needs]> = [
@@ -18,6 +18,7 @@ const ADMIN_ROUTE_PERMISSIONS: ReadonlyArray<readonly [string, Needs]> = [
   ["/audit", "audit.read"],
   ["/email-preview", "settings.read"],
   ["/approvals", "approvals.read"],
+  ["/tasks", "super_admin"],
 ];
 
 /** Normalise `/admin/x?y` or `/x` to `/x`. */
@@ -33,6 +34,7 @@ export function canOpenAdminRoute(roles: readonly Role[], path: string): boolean
   ).sort((a, b) => b[0].length - a[0].length)[0];
   if (!hit) return true;
   if (hit[1] === "admin_class") return roles.some((r) => ADMIN_CLASS_ROLES.includes(r));
+  if (hit[1] === "super_admin") return roles.includes("super_admin");
   return permissionsForRoles(roles).has(hit[1]);
 }
 
