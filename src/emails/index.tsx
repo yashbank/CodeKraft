@@ -227,6 +227,17 @@ export const EMAIL_TEMPLATES: Record<string, EmailTemplateDefinition> = {
       </Text>
     ),
   ),
+  "workspace-alert": makeTemplate(
+    "workspace-alert",
+    (d) => String(d.subject ?? "Tasks update"),
+    (d, Btn) => (
+      <>
+        <Text style={emailStyles.p}>{String(d.line ?? "")}</Text>
+        {d.excerpt ? <Text style={emailStyles.p}>“{String(d.excerpt)}”</Text> : null}
+        <Btn href={(d.url as string) ?? "/admin/tasks"}>Open task</Btn>
+      </>
+    ),
+  ),
   "approval-needed": makeTemplate(
     "approval-needed",
     (d) => `Approval needed: ${d.summary ?? ""}`,

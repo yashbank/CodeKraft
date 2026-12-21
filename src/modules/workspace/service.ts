@@ -91,6 +91,50 @@ function must<V>(value: V | undefined): V {
   return value;
 }
 
+/**
+ * Email a partner about an assignment or mention. Fire-and-forget after the commit: a slow or
+ * failing mail provider never blocks or rolls back the workspace write.
+ */
+export function sendAlert(
+  toUserId: string,
+  fromUserId: string,
+  kind: "assigned" | "mention",
+  task: { id: string; title: string },
+  excerpt?: string,
+): void {
+  if (toUserId === fromUserId || process.env.WORKSPACE_EMAIL_ALERTS === "off") return;
+  void (async () => {
+    try {
+      const members = await listMembers();
+      const to = members.find((m) => m.id === toUserId);
+      const from = members.find((m) => m.id === fromUserId)?.name ?? "A partner";
+      if (!to) return;
+      const { sendEmail } = await import("@/lib/email/transport");
+      const subject =
+        kind === "mention"
+          ? `${from} mentioned you: ${task.title}`
+          : `${from} assigned you: ${task.title}`;
+      await sendEmail({
+        to: to.email,
+        subject,
+        template: "workspace-alert",
+        priority: 5,
+        data: {
+          subject,
+          line:
+            kind === "mention"
+              ? `${from} mentioned you on “${task.title}”.`
+              : `${from} assigned “${task.title}” to you.`,
+          excerpt: excerpt ? excerpt.slice(0, 280) : undefined,
+          url: `/admin/tasks?task=${task.id}`,
+        },
+      });
+    } catch {
+      // Logged by the transport; the in-app inbox still shows the alert.
+    }
+  })();
+}
+
 /** Today in IST as YYYY-MM-DD (the business runs on IST). */
 export function todayIst(now = new Date()): string {
   return new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10);
@@ -215,7 +259,7 @@ export async function deleteGroup(ctx: Context, input: In<typeof T.deleteByIdInp
 
 export async function createTask(ctx: Context, input: In<typeof T.createTaskInput>) {
   assertSuperAdmin(ctx);
-  return withTx(async (tx) => {
+  const created = await withTx(async (tx) => {
     await assertMembers(tx, [input.assigneeId]);
     const status = input.status ?? "todo";
     const [row] = await tx
@@ -248,6 +292,10 @@ export async function createTask(ctx: Context, input: In<typeof T.createTaskInpu
     await bump(tx, ctx.userId, "task", taskId, input.groupId ?? null);
     return { id: taskId };
   });
+  if (input.assigneeId) {
+    sendAlert(input.assigneeId, ctx.userId, "assigned", { id: created.id, title: input.title });
+  }
+  return created;
 }
 
 const TRACKED: ReadonlyArray<keyof WsTask> = [
@@ -272,7 +320,8 @@ export async function updateTask(
   now = new Date(),
 ) {
   assertSuperAdmin(ctx);
-  return withTx(async (tx) => {
+  let alert: { to: string; title: string } | null = null;
+  const out = await withTx(async (tx) => {
     const before = await loadTask(tx, input.id);
     await assertMembers(tx, [input.assigneeId]);
     const { id, archived, paid, ...fields } = input;
@@ -308,11 +357,15 @@ export async function updateTask(
       input.assigneeId !== ctx.userId
     ) {
       await log(tx, ctx.userId, "assigned", id, null, { to: input.assigneeId });
+      alert = { to: input.assigneeId, title: input.title ?? before.title };
     }
     const spawned = await maybeSpawnRecurring(tx, ctx.userId, { ...before, ...patch }, now);
     await bump(tx, ctx.userId, "task", id, before.groupId);
     return { id, spawnedId: spawned };
   });
+  const a = alert as { to: string; title: string } | null;
+  if (a) sendAlert(a.to, ctx.userId, "assigned", { id: input.id, title: a.title });
+  return out;
 }
 
 /** A recurring task moved to done spawns its next occurrence once. */
@@ -520,7 +573,7 @@ export async function setSplits(ctx: Context, input: In<typeof T.setSplitsInput>
 
 export async function addComment(ctx: Context, input: In<typeof T.addCommentInput>) {
   assertSuperAdmin(ctx);
-  return withTx(async (tx) => {
+  const result = await withTx(async (tx) => {
     const task = await loadTask(tx, input.taskId);
     const mentions = [...new Set(input.mentions ?? [])].filter((m) => m !== ctx.userId);
     await assertMembers(tx, mentions);
@@ -530,8 +583,15 @@ export async function addComment(ctx: Context, input: In<typeof T.addCommentInpu
       .returning({ id: wsComments.id, createdAt: wsComments.createdAt });
     await markReadTx(tx, ctx.userId, input.taskId);
     await bump(tx, ctx.userId, "comment", input.taskId, task.groupId);
-    return { id: must(row).id, createdAt: must(row).createdAt.toISOString(), mentions };
+    return {
+      id: must(row).id,
+      createdAt: must(row).createdAt.toISOString(),
+      mentions,
+      task: { id: task.id, title: task.title },
+    };
   });
+  for (const m of result.mentions) sendAlert(m, ctx.userId, "mention", result.task, input.body);
+  return { id: result.id, createdAt: result.createdAt, mentions: result.mentions };
 }
 
 export async function editComment(ctx: Context, input: In<typeof T.editCommentInput>) {

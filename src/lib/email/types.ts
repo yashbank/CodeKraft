@@ -23,7 +23,8 @@ export type EmailTemplate =
   | "order-created"
   | "order-expired"
   | "payment-failed"
-  | "test-email";
+  | "test-email"
+  | "workspace-alert";
 
 export interface EmailMessage {
   to: string;

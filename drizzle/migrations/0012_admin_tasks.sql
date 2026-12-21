@@ -142,13 +142,9 @@ ALTER TABLE "ws_costs" ADD CONSTRAINT "ws_costs_task_id_ws_tasks_id_fk" FOREIGN 
 --> statement-breakpoint
 ALTER TABLE "ws_groups" ADD CONSTRAINT "ws_groups_created_by_users_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."users"("id") ON DELETE set null ON UPDATE no action;
 --> statement-breakpoint
-ALTER TABLE "ws_reads" ADD CONSTRAINT "ws_reads_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
---> statement-breakpoint
 ALTER TABLE "ws_reads" ADD CONSTRAINT "ws_reads_task_id_ws_tasks_id_fk" FOREIGN KEY ("task_id") REFERENCES "public"."ws_tasks"("id") ON DELETE cascade ON UPDATE no action;
 --> statement-breakpoint
 ALTER TABLE "ws_splits" ADD CONSTRAINT "ws_splits_task_id_ws_tasks_id_fk" FOREIGN KEY ("task_id") REFERENCES "public"."ws_tasks"("id") ON DELETE cascade ON UPDATE no action;
---> statement-breakpoint
-ALTER TABLE "ws_splits" ADD CONSTRAINT "ws_splits_user_id_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
 --> statement-breakpoint
 ALTER TABLE "ws_tasks" ADD CONSTRAINT "ws_tasks_group_id_ws_groups_id_fk" FOREIGN KEY ("group_id") REFERENCES "public"."ws_groups"("id") ON DELETE set null ON UPDATE no action;
 --> statement-breakpoint

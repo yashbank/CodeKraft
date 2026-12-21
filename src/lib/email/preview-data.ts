@@ -12,6 +12,12 @@ export const EMAIL_PREVIEW_DATA: Record<string, Record<string, unknown>> = {
   "query-closed": { subject: "Sample question" },
   "admin-overdue-digest": { overdueCount: 3, revokeTasksCount: 1 },
   "refund-issued": { creditNoteNumber: "CN-1", amountMinor: 250000, currency: "INR" },
+  "workspace-alert": {
+    subject: "Sanket mentioned you: Instagram month 1",
+    line: "Sanket mentioned you on Instagram month 1.",
+    excerpt: "Client approved the moodboard. Can you share the invoice?",
+    url: "/admin/tasks?task=sample",
+  },
   "approval-needed": { summary: "Publish product sample", requesterName: "Sample Admin" },
   "approval-decided": { summary: "Publish product sample", outcome: "approved" },
   "custom-quote": {

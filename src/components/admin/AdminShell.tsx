@@ -620,7 +620,10 @@ export function AdminShell({
               </SheetDescription>
             </SheetHeader>
             <nav aria-label="Read-mostly destinations" className="flex flex-col gap-1 px-4">
-              {READ_MOSTLY_NAV.map((item) => (
+              {(user.role === "super_admin"
+                ? [...READ_MOSTLY_NAV, { label: "Tasks", route: "/tasks", icon: ListTodoIcon }]
+                : READ_MOSTLY_NAV
+              ).map((item) => (
                 <Link
                   key={item.route}
                   href={href(item.route)}

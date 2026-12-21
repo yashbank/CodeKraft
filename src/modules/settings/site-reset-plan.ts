@@ -298,4 +298,15 @@ export const RESET_KEEP_TABLES: readonly string[] = [
   // operational noise with no customer data
   "job_runs",
   "rate_limit_buckets",
+  // admin Tasks workspace: the partners' private records, never part of a site reset
+  "ws_groups",
+  "ws_tasks",
+  "ws_checklist",
+  "ws_costs",
+  "ws_splits",
+  "ws_comments",
+  "ws_attachments",
+  "ws_activity",
+  "ws_reads",
+  "ws_events",
 ];

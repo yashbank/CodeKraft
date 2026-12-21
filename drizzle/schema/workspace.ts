@@ -140,9 +140,9 @@ export const wsSplits = pgTable(
     taskId: uuid("task_id")
       .notNull()
       .references(() => wsTasks.id, { onDelete: "cascade" }),
-    userId: uuid("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    /** No FK on purpose: a removed partner's split stays as a historical record, and the
+     * site reset never cascades into workspace data. Membership is checked by the service. */
+    userId: uuid("user_id").notNull(),
     bps: integer("bps").notNull(),
   },
   (t) => [primaryKey({ columns: [t.taskId, t.userId] })],
@@ -211,9 +211,8 @@ export const wsActivity = pgTable(
 export const wsReads = pgTable(
   "ws_reads",
   {
-    userId: uuid("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    /** No FK: read markers are disposable and must not tie workspace data to the users wipe. */
+    userId: uuid("user_id").notNull(),
     taskId: uuid("task_id")
       .notNull()
       .references(() => wsTasks.id, { onDelete: "cascade" }),

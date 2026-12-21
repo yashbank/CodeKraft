@@ -1,108 +1,149 @@
 "use server";
 
 /**
- * Workspace (admin Tasks) server actions, called directly by the client UI. Each one resolves
- * the admin request context, validates the input with Zod and calls the service, which asserts
- * `super_admin` itself. No `revalidatePath`: the board updates through optimistic state plus the
- * realtime stream, so other admin pages are never re-rendered by workspace edits.
+ * Workspace (admin Tasks) Server Actions, all through `defineAction` (SA-07). No permission
+ * string: the workspace is gated by the `super_admin` role, which the service asserts on every
+ * call (`assertSuperAdmin`). The service is imported lazily (see coupons/queries.ts for why).
  */
-import type { z } from "zod";
-import { fail, ok, validateInput, type ActionResult } from "@/lib/actions/envelope";
-import type { Context } from "@/lib/authz/context";
+import { defineAction } from "@/lib/actions/envelope";
 import * as T from "./types";
-
-async function run<S extends z.ZodType, R>(
-  schema: S,
-  raw: unknown,
-  fn: (ctx: Context, input: z.output<S>) => Promise<R>,
-): Promise<ActionResult<R>> {
-  try {
-    const { getAdminRequestContext } = await import("@/lib/authz/admin-request-context");
-    const ctx = await getAdminRequestContext();
-    const input = validateInput(schema, raw);
-    return ok(await fn(ctx, input));
-  } catch (err) {
-    return fail(err);
-  }
-}
 
 const svc = () => import("./service");
 
-export async function wsCreateGroup(raw: unknown) {
-  return run(T.createGroupInput, raw, async (c, i) => (await svc()).createGroup(c, i));
-}
-export async function wsUpdateGroup(raw: unknown) {
-  return run(T.updateGroupInput, raw, async (c, i) => (await svc()).updateGroup(c, i));
-}
-export async function wsDeleteGroup(raw: unknown) {
-  return run(T.deleteByIdInput, raw, async (c, i) => (await svc()).deleteGroup(c, i));
-}
+export const wsCreateGroupAction = defineAction({
+  name: "workspace.createGroup",
+  input: T.createGroupInput,
+  handler: async (input, ctx) => (await svc()).createGroup(ctx, input),
+});
 
-export async function wsCreateTask(raw: unknown) {
-  return run(T.createTaskInput, raw, async (c, i) => (await svc()).createTask(c, i));
-}
-export async function wsUpdateTask(raw: unknown) {
-  return run(T.updateTaskInput, raw, async (c, i) => (await svc()).updateTask(c, i));
-}
-export async function wsMoveTask(raw: unknown) {
-  return run(T.moveTaskInput, raw, async (c, i) => (await svc()).moveTask(c, i));
-}
-export async function wsDeleteTask(raw: unknown) {
-  return run(T.deleteByIdInput, raw, async (c, i) => (await svc()).deleteTask(c, i));
-}
+export const wsUpdateGroupAction = defineAction({
+  name: "workspace.updateGroup",
+  input: T.updateGroupInput,
+  handler: async (input, ctx) => (await svc()).updateGroup(ctx, input),
+});
 
-export async function wsAddChecklistItem(raw: unknown) {
-  return run(T.checklistAddInput, raw, async (c, i) => (await svc()).addChecklistItem(c, i));
-}
-export async function wsUpdateChecklistItem(raw: unknown) {
-  return run(T.checklistUpdateInput, raw, async (c, i) => (await svc()).updateChecklistItem(c, i));
-}
-export async function wsDeleteChecklistItem(raw: unknown) {
-  return run(T.deleteByIdInput, raw, async (c, i) => (await svc()).deleteChecklistItem(c, i));
-}
+export const wsDeleteGroupAction = defineAction({
+  name: "workspace.deleteGroup",
+  input: T.deleteByIdInput,
+  handler: async (input, ctx) => (await svc()).deleteGroup(ctx, input),
+});
 
-export async function wsSetCosts(raw: unknown) {
-  return run(T.setCostsInput, raw, async (c, i) => (await svc()).setCosts(c, i));
-}
-export async function wsSetSplits(raw: unknown) {
-  return run(T.setSplitsInput, raw, async (c, i) => (await svc()).setSplits(c, i));
-}
+export const wsCreateTaskAction = defineAction({
+  name: "workspace.createTask",
+  input: T.createTaskInput,
+  handler: async (input, ctx) => (await svc()).createTask(ctx, input),
+});
 
-export async function wsAddComment(raw: unknown) {
-  return run(T.addCommentInput, raw, async (c, i) => (await svc()).addComment(c, i));
-}
-export async function wsEditComment(raw: unknown) {
-  return run(T.editCommentInput, raw, async (c, i) => (await svc()).editComment(c, i));
-}
-export async function wsDeleteComment(raw: unknown) {
-  return run(T.deleteByIdInput, raw, async (c, i) => (await svc()).deleteComment(c, i));
-}
-export async function wsMarkRead(raw: unknown) {
-  return run(T.taskIdInput, raw, async (c, i) => (await svc()).markRead(c, i));
-}
-export async function wsSignalTyping(raw: unknown) {
-  return run(T.taskIdInput, raw, async (c, i) => (await svc()).signalTyping(c, i));
-}
+export const wsUpdateTaskAction = defineAction({
+  name: "workspace.updateTask",
+  input: T.updateTaskInput,
+  handler: async (input, ctx) => (await svc()).updateTask(ctx, input),
+});
 
-export async function wsAddLink(raw: unknown) {
-  return run(T.addLinkInput, raw, async (c, i) => (await svc()).addLink(c, i));
-}
-export async function wsRequestUpload(raw: unknown) {
-  return run(T.requestUploadInput, raw, async (c, i) => (await svc()).requestUpload(c, i));
-}
-export async function wsConfirmUpload(raw: unknown) {
-  return run(T.confirmUploadInput, raw, async (c, i) => (await svc()).confirmUpload(c, i));
-}
-export async function wsDeleteAttachment(raw: unknown) {
-  return run(T.deleteByIdInput, raw, async (c, i) => (await svc()).deleteAttachment(c, i));
-}
+export const wsMoveTaskAction = defineAction({
+  name: "workspace.moveTask",
+  input: T.moveTaskInput,
+  handler: async (input, ctx) => (await svc()).moveTask(ctx, input),
+});
 
-export async function wsGetTask(raw: unknown) {
-  return run(T.taskIdInput, raw, async (c, i) => (await svc()).getTask(c, i));
-}
-export async function wsGetBoard() {
-  return run(T.emptyInput, {}, async (c) => (await svc()).getBoard(c));
-}
-export async function wsGetCards(raw: unknown) {
-  return run(T.taskIdsInput, raw, async (c, i) => (await svc()).getTaskCards(c, i.ids));
-}
+export const wsDeleteTaskAction = defineAction({
+  name: "workspace.deleteTask",
+  input: T.deleteByIdInput,
+  handler: async (input, ctx) => (await svc()).deleteTask(ctx, input),
+});
+
+export const wsAddChecklistItemAction = defineAction({
+  name: "workspace.addChecklistItem",
+  input: T.checklistAddInput,
+  handler: async (input, ctx) => (await svc()).addChecklistItem(ctx, input),
+});
+
+export const wsUpdateChecklistItemAction = defineAction({
+  name: "workspace.updateChecklistItem",
+  input: T.checklistUpdateInput,
+  handler: async (input, ctx) => (await svc()).updateChecklistItem(ctx, input),
+});
+
+export const wsDeleteChecklistItemAction = defineAction({
+  name: "workspace.deleteChecklistItem",
+  input: T.deleteByIdInput,
+  handler: async (input, ctx) => (await svc()).deleteChecklistItem(ctx, input),
+});
+
+export const wsSetCostsAction = defineAction({
+  name: "workspace.setCosts",
+  input: T.setCostsInput,
+  handler: async (input, ctx) => (await svc()).setCosts(ctx, input),
+});
+
+export const wsSetSplitsAction = defineAction({
+  name: "workspace.setSplits",
+  input: T.setSplitsInput,
+  handler: async (input, ctx) => (await svc()).setSplits(ctx, input),
+});
+
+export const wsAddCommentAction = defineAction({
+  name: "workspace.addComment",
+  input: T.addCommentInput,
+  handler: async (input, ctx) => (await svc()).addComment(ctx, input),
+});
+
+export const wsEditCommentAction = defineAction({
+  name: "workspace.editComment",
+  input: T.editCommentInput,
+  handler: async (input, ctx) => (await svc()).editComment(ctx, input),
+});
+
+export const wsDeleteCommentAction = defineAction({
+  name: "workspace.deleteComment",
+  input: T.deleteByIdInput,
+  handler: async (input, ctx) => (await svc()).deleteComment(ctx, input),
+});
+
+export const wsMarkReadAction = defineAction({
+  name: "workspace.markRead",
+  input: T.taskIdInput,
+  handler: async (input, ctx) => (await svc()).markRead(ctx, input),
+});
+
+export const wsSignalTypingAction = defineAction({
+  name: "workspace.signalTyping",
+  input: T.taskIdInput,
+  handler: async (input, ctx) => (await svc()).signalTyping(ctx, input),
+});
+
+export const wsAddLinkAction = defineAction({
+  name: "workspace.addLink",
+  input: T.addLinkInput,
+  handler: async (input, ctx) => (await svc()).addLink(ctx, input),
+});
+
+export const wsRequestUploadAction = defineAction({
+  name: "workspace.requestUpload",
+  input: T.requestUploadInput,
+  handler: async (input, ctx) => (await svc()).requestUpload(ctx, input),
+});
+
+export const wsConfirmUploadAction = defineAction({
+  name: "workspace.confirmUpload",
+  input: T.confirmUploadInput,
+  handler: async (input, ctx) => (await svc()).confirmUpload(ctx, input),
+});
+
+export const wsDeleteAttachmentAction = defineAction({
+  name: "workspace.deleteAttachment",
+  input: T.deleteByIdInput,
+  handler: async (input, ctx) => (await svc()).deleteAttachment(ctx, input),
+});
+
+export const wsGetTaskAction = defineAction({
+  name: "workspace.getTask",
+  input: T.taskIdInput,
+  handler: async (input, ctx) => (await svc()).getTask(ctx, input),
+});
+
+export const wsGetBoardAction = defineAction({
+  name: "workspace.getBoard",
+  input: T.emptyInput,
+  handler: async (_input, ctx) => (await svc()).getBoard(ctx),
+});

@@ -52,6 +52,7 @@ const ADMIN_ROUTE_MAP: Record<string, string> = {
   "/admin-users": "/admin/admin-users",
   "/products/new": "/admin/products/new",
   "/orders/new": "/admin/orders/new",
+  "/tasks": "/admin/tasks",
 };
 
 const ROUTE_TITLES: Record<string, string> = {
@@ -86,6 +87,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/settings": "Settings",
   "/audit": "Audit Log",
   "/admin-users": "Admin Users",
+  "/tasks": "Tasks",
 };
 
 interface AdminShellWrapperProps {
@@ -147,6 +149,8 @@ export function AdminShellWrapper({
       routes={ADMIN_ROUTE_MAP}
       onSearch={searchAdmin}
       helpSlot={helpSlot}
+      // The Tasks workspace is built for phones and tablets too (no laptop-only notice).
+      readMostly={active === "/tasks" || active.startsWith("/tasks/")}
     >
       <KeyboardShortcutsSheet area="admin" />
       {children}

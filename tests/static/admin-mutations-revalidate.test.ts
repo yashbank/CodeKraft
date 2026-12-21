@@ -9,8 +9,10 @@ import { describe, expect, it } from "vitest";
 
 const MODULES = path.resolve(__dirname, "../../src/modules");
 // Read-only or self-refreshing wrappers: the audit viewer only reads, and the dashboard's own
-// actions return their fresh data directly to the page that called them.
-const EXEMPT = new Set(["audit", "dashboard-widgets"]);
+// actions return their fresh data directly to the page that called them. The Tasks workspace
+// feeds no dashboard widget and refreshes itself over its SSE stream; revalidating the layout on
+// every message or typing signal would re-render the whole admin app.
+const EXEMPT = new Set(["audit", "dashboard-widgets", "workspace"]);
 
 describe("admin mutation wrappers revalidate the dashboard", () => {
   const files = fs
