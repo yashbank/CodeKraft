@@ -193,6 +193,7 @@ function PanelBody({
         </DialogOrSheetTitle>
         <div className="flex items-start gap-2 pr-10">
           <CommitInput
+            wrap
             aria-label="Task title"
             value={card.title}
             maxLength={200}
@@ -652,7 +653,7 @@ function BudgetTab({
   return (
     <div className="grid gap-6">
       {/* Summary */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         <SummaryTile label="Final amount" value={b.finalMinor} format={money} emphasis />
         <SummaryTile label="Costs" value={b.costsMinor} format={money} />
         <SummaryTile
@@ -844,7 +845,7 @@ function BudgetTab({
                 <PercentInput
                   ariaLabel={`${m.name} share percent`}
                   bps={s?.bps ?? 0}
-                  className="w-24"
+                  className="w-20 shrink-0 sm:w-24"
                   onCommit={(bps) =>
                     setSplits((x) => {
                       const rest = x.filter((y) => y.userId !== m.id);
@@ -852,7 +853,7 @@ function BudgetTab({
                     })
                   }
                 />
-                <span className="w-28 text-right text-body-sm tabular-nums text-fg-muted">
+                <span className="w-20 shrink-0 truncate text-right text-body-sm text-fg-muted tabular-nums sm:w-28">
                   {share && !splitsDirty ? money(share.amountMinor) : "—"}
                 </span>
               </div>
@@ -928,7 +929,7 @@ function SummaryTile({
   return (
     <div
       className={cn(
-        "rounded-xl border border-border p-3",
+        "min-w-0 rounded-xl border border-border p-3",
         emphasis ? "bg-accent-soft" : "bg-surface",
       )}
     >

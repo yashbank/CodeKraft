@@ -117,17 +117,43 @@ export function CommitInput({
   onCommit,
   className,
   multiline,
+  wrap,
   ...props
 }: Omit<React.ComponentProps<"input">, "value" | "onChange"> & {
   value: string;
   onCommit: (v: string) => void;
   multiline?: boolean;
+  /** Single-line value that wraps onto more lines instead of scrolling (titles on phones). */
+  wrap?: boolean;
 }) {
   const [text, setText] = React.useState(value);
   React.useEffect(() => setText(value), [value]);
   const commit = () => {
     if (text.trim() !== value.trim()) onCommit(text.trim());
   };
+  if (wrap) {
+    return (
+      <textarea
+        rows={1}
+        value={text}
+        maxLength={props.maxLength}
+        aria-label={props["aria-label"]}
+        onChange={(e) => setText(e.target.value.replace(/\n/g, " "))}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            (e.target as HTMLTextAreaElement).blur();
+          }
+          if (e.key === "Escape") {
+            setText(value);
+            (e.target as HTMLTextAreaElement).blur();
+          }
+        }}
+        className={cn(fieldClass, "field-sizing-content resize-none py-1 leading-snug", className)}
+      />
+    );
+  }
   if (multiline) {
     return (
       <textarea

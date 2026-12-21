@@ -4,7 +4,7 @@
  * Local DB only (r9 harness). Cleans up its own ws_* rows; never touches business tables.
  */
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { ADMIN, atWidths, formLogin, loginAs, q, trackIssues } from "./helpers";
+import { ADMIN, atWidths, expectNoOverflow, formLogin, loginAs, q, trackIssues } from "./helpers";
 
 const SANKET = "sanketshrikant42@gmail.com";
 const TAG = `e2e-${Date.now()}`;
@@ -128,4 +128,75 @@ test("[super_admin] phone: list view, bottom sheet opens and closes", async ({ p
   expect(box?.width ?? 0).toBeLessThanOrEqual(376);
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
+});
+
+/** Every Tasks screen, dialog and popover fits the viewport with no horizontal overflow. */
+test("[super_admin] responsive sweep: board, list, panel tabs, dialogs, popovers", async ({
+  page,
+}) => {
+  test.setTimeout(300_000);
+  const issues = trackIssues(page);
+  await loginAs(page, "super_admin");
+  const [t] = await q<{ id: string }>(
+    `select id from ws_tasks where archived_at is null order by created_at desc limit 1`,
+  );
+  const fits = async (what: string, sel = "[role=dialog]") => {
+    const r = await page.evaluate((s) => {
+      const el = document.querySelector(s) as HTMLElement | null;
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      const inner = [el, ...el.querySelectorAll<HTMLElement>("*")]
+        .filter(
+          (n) =>
+            n.clientWidth > 1 && // sr-only text is 1px wide by design
+            n.scrollWidth > n.clientWidth + 1 &&
+            !["auto", "scroll"].includes(getComputedStyle(n).overflowX),
+        )
+        .map(
+          (n) =>
+            `${n.tagName.toLowerCase()}[${n.getAttribute("aria-label") ?? n.getAttribute("role") ?? ""}] ${n.scrollWidth}>${n.clientWidth} "${(n.textContent ?? "").slice(0, 30)}"`,
+        );
+      return { l: b.left, r: b.right, w: window.innerWidth, inner };
+    }, sel);
+    expect(r, `${what}: element present`).not.toBeNull();
+    expect(r!.l, `${what}: left edge`).toBeGreaterThanOrEqual(-1);
+    expect(r!.r, `${what}: right edge`).toBeLessThanOrEqual(r!.w + 1);
+    expect(r!.inner, `${what}: clipped children`).toEqual([]);
+  };
+  for (const w of [320, 375, 414, 768, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width: w, height: w < 768 ? 800 : 900 });
+    await page.goto(`${ADMIN}/tasks`);
+    await expect(page.getByRole("heading", { name: "Tasks", level: 1 })).toBeVisible();
+    await expectNoOverflow(page);
+
+    await page.getByRole("radio", { name: /List/ }).click();
+    await expectNoOverflow(page);
+    await page.getByRole("radio", { name: /Board/ }).click();
+    await expectNoOverflow(page);
+
+    await page.getByRole("button", { name: /^Inbox/ }).click();
+    await fits(`inbox@${w}`, "[data-slot=popover-content]");
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Export" }).click();
+    await fits(`export@${w}`, "[data-slot=popover-content]");
+    await page.keyboard.press("Escape");
+
+    await page.keyboard.press("n");
+    await fits(`new-task@${w}`);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Group", exact: true }).last().click();
+    await fits(`group@${w}`);
+    await page.keyboard.press("Escape");
+
+    if (t) {
+      await page.goto(`${ADMIN}/tasks?task=${t.id}`);
+      await expect(page.getByRole("dialog").getByLabel("Task title")).toBeVisible();
+      for (const tab of [/Details/, /Budget/, /Discussion/, /Files/, /Activity/]) {
+        await page.getByRole("dialog").getByRole("tab", { name: tab }).click();
+        await fits(`panel ${tab.source}@${w}`);
+      }
+      await expectNoOverflow(page);
+    }
+  }
+  issues.assertClean();
 });
