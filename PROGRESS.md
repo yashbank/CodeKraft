@@ -55,3 +55,10 @@ DONE: super-admin-only /admin/tasks (plan: docs/plans/admin-tasks.md). Isolated 
 VERIFIED: pnpm gate green (tsc 0, eslint 0, unit 2240/2240, integration 558/558, build ok). New: tests/unit/modules/workspace/budget.test.ts (7), tests/integration/workspace/workspace.test.ts (8), tests/e2e/r9/t01-admin-tasks.spec.ts (4 x desktop + mobile = 8 green, incl. Yash->Sanket live comment and status sync, admin role refused 403, no overflow 375/768/1280, clean console).
 NEXT: owner UI check; apply migration 0012 to production Neon (after a Neon branch test) before deploying this branch.
 DEPLOY 2026-12-21: merged origin/main (#4) into feat/admin-tasks; responsive sweep e2e added (320-1920, all panels/dialogs/popovers) and fixes (wrapping title, budget tab at 320); gate green (unit 2248, integration 558, build). Migration 0012 tested on Neon branch test-0012-admin-tasks (br-young-meadow-azfzkl1o, 82->92 tables) then applied to production via drizzle migrator (12->13 migrations, 10 ws_* tables). Test branch left for owner to delete. Next: push feat/admin-tasks + main (Vercel builds main), then live check of /tasks.
+
+## Admin TOTP setup + sign-in code step (2026-12-22)
+- Security dialog was a static mock (fake QR/secret, disabled buttons). Now real: password -> QR + manual secret -> confirm code -> 10 backup codes; turn off / new backup codes. Opens from the account menu at every width.
+- Sign-in form had no 2FA step (an enabled admin could not finish signing in). Added authenticator / backup code step.
+- Gate passed (unit 2251, integration 558, build). e2e: t02-totp 4/4 desktop+mobile; r9-00-roles + g18 + t01 desktop 128/128, mobile 123/123 + 15/15 on a fresh prod server.
+- Note: Better Auth limits /two-factor/* to 3 calls per 10 s per IP (built-in), so rapid wrong codes show "Too many requests".
+- Deployed: main 8d98d5e.
