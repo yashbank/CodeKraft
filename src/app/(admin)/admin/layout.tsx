@@ -34,6 +34,9 @@ export default async function AdminAppLayout({ children }: { children: React.Rea
     id: session.user.id,
     name: session.user.name || "Admin",
     email: session.user.email,
+    twoFactorEnabled: Boolean(
+      (session.user as { twoFactorEnabled?: boolean | null }).twoFactorEnabled,
+    ),
     role: roles.includes("super_admin")
       ? ("super_admin" as const)
       : roles.includes("admin")

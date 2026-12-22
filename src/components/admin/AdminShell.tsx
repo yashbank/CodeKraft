@@ -93,6 +93,7 @@ import { isPaletteShortcut, quickActionsFor } from "@/lib/admin/palette";
 import { useSiteLogo, useSiteName } from "@/components/brand/site-brand";
 import { phaseBadge, type SitePhase } from "@/lib/site-phase";
 import type { AdminNotification, AdminUserRef, SearchItem } from "./types";
+import { SecurityDialog } from "./system/SecurityDialog";
 
 /** Admin routes (docs/07 §2.4). `routes` can remap them (the previews point at /dev/screens). */
 export type AdminRoute = string;
@@ -276,6 +277,7 @@ export function AdminShell({
   children,
 }: AdminShellProps) {
   const href = React.useCallback((route: AdminRoute) => routes?.[route] ?? route, [routes]);
+  const [securityOpen, setSecurityOpen] = React.useState(false);
   const nav = React.useMemo(() => filterAdminNav(ADMIN_NAV, [user.role ?? "admin"]), [user.role]);
   const [open, setOpen] = React.useState(true);
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -574,10 +576,8 @@ export function AdminShell({
                 <DropdownMenuItem asChild>
                   <Link href={href("/admin-users")}>Profile</Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href={href("/admin-users")}>
-                    <KeyRoundIcon aria-hidden /> Security (TOTP)
-                  </Link>
+                <DropdownMenuItem onSelect={() => setSecurityOpen(true)}>
+                  <KeyRoundIcon aria-hidden /> Two-factor security
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
@@ -587,6 +587,11 @@ export function AdminShell({
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <SecurityDialog
+              open={securityOpen}
+              onOpenChange={setSecurityOpen}
+              enabled={user.twoFactorEnabled ?? false}
+            />
           </header>
 
           <main id="admin-main" className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 lg:px-6">

@@ -22,6 +22,8 @@ export interface AdminUserRef {
   name: string;
   email?: string;
   role?: AdminRole;
+  /** Signed-in admin only: whether their own TOTP is on (drives the Security dialog). */
+  twoFactorEnabled?: boolean;
 }
 
 export type NotificationType =

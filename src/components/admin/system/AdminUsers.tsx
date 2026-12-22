@@ -66,6 +66,7 @@ import {
 import { SuccessMark } from "../SuccessMark";
 import { formatDateTime, initials } from "../format";
 import { AccessDialog, type AccessTarget } from "./AccessDialog";
+import { SecurityDialog } from "./SecurityDialog";
 import { PageHeader } from "../PageHeader";
 import { Field } from "../RichTextField";
 import { RowActions } from "../RowActions";
@@ -767,58 +768,11 @@ export function AdminUsers({
         </SheetContent>
       </Sheet>
 
-      <Dialog open={securityOpen} onOpenChange={setSecurityOpen}>
-        <DialogContent size="md">
-          <DialogHeader>
-            <DialogTitle>Security</DialogTitle>
-            <DialogDescription>
-              Set up TOTP with your authenticator app. Backup codes download once; store them
-              somewhere safe — each works once.
-            </DialogDescription>
-          </DialogHeader>
-          <Banner tone="info">
-            TOTP setup requires password confirmation. The controls below are currently disabled.
-          </Banner>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-[160px_1fr]">
-            <div
-              className="grid size-40 place-items-center rounded-md bg-inverse-fg text-caption text-inverse"
-              aria-label="TOTP QR code (white tile)"
-            >
-              QR
-            </div>
-            <div className="space-y-3">
-              <Field id="totp-secret" label="Manual secret">
-                <Input
-                  id="totp-secret"
-                  readOnly
-                  value="JBSW Y3DP EHPK 3PXP"
-                  className="font-mono"
-                />
-              </Field>
-              <Field id="totp-code" label="Confirm code" required>
-                <Input
-                  id="totp-code"
-                  inputMode="numeric"
-                  maxLength={6}
-                  className="w-40 font-mono text-[20px] tracking-widest"
-                />
-              </Field>
-              <p className="text-caption text-fg-muted">
-                Active session: Safari · macOS · 103.21.xx.4 · since 06:02 IST
-              </p>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="ghost" disabled>
-              Disable TOTP
-            </Button>
-            <Button variant="secondary" disabled>
-              Download backup codes
-            </Button>
-            <Button disabled>Enable TOTP</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <SecurityDialog
+        open={securityOpen}
+        onOpenChange={setSecurityOpen}
+        enabled={users.find((u) => u.id === currentUserId)?.totp ?? false}
+      />
     </>
   );
 }
