@@ -28,7 +28,7 @@ test("[super_admin] /tasks renders without overflow at 375/768/1280", async ({ p
   await loginAs(page, "super_admin");
   await atWidths(page, `${ADMIN}/tasks`, async (w) => {
     await expect(page.getByRole("heading", { name: "Tasks", level: 1 })).toBeVisible();
-    await expect(page.getByText("Open tasks")).toBeVisible();
+    await expect(page.locator("#admin-main").getByText("Open tasks")).toBeVisible();
     if (w < 640) await expect(page.getByRole("button", { name: "New task" })).toBeVisible();
   });
   issues.assertClean();
